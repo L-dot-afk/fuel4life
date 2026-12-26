@@ -1,44 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>
-  let deferredPrompt;
-  window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent the mini-infobar from appearing on mobile
-    e.preventDefault();
-    // Stash the event so it can be triggered later.
-    deferredPrompt = e;
-    console.log('PWA Install Prompt is ready to be triggered!');
-  });
-</script>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fuel4Life</title>
-
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./pwabuilder-sw.js', { scope: './' });
-  }
-</script>
-
-<link rel="manifest" href="./site.webmanifest" />
-<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png" />
-<link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png" />
-
-<meta name="description" content="Straight answers about food, bodies and energy, for teenagers. Daily meals, short reads, a puzzle, and somewhere to ask.">
+<link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png">
+<meta name="description" content="Straight answers about food, bodies and energy, for teenagers. Daily meals, short reads, a puzzle.">
 <meta name="theme-color" content="#F5F3EC" id="tc">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Fuel4Life">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314342B'/%3E%3Cellipse cx='14' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='50' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='14' cy='29' rx='4.2' ry='4.8' fill='%2314342B' opacity='.45'/%3E%3Cellipse cx='50' cy='29' rx='4.2' ry='4.8' fill='%2314342B' opacity='.45'/%3E%3Cellipse cx='32' cy='31' rx='18' ry='19.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='39.5' rx='12.5' ry='11.5' fill='%23ECF4D9'/%3E%3Cellipse cx='25.6' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='38.4' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='28.6' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cellipse cx='35.4' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cpath d='M26.5 41.5q5.5 4.6 11 0' stroke='%2314342B' stroke-width='2.1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314342B'/%3E%3Cellipse cx='14' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='50' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='31' rx='18' ry='19.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='39.5' rx='12.5' ry='11.5' fill='%23ECF4D9'/%3E%3Cellipse cx='25.6' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='38.4' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='28.6' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cellipse cx='35.4' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cpath d='M26.5 41.5q5.5 4.6 11 0' stroke='%2314342B' stroke-width='2.1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -370,10 +348,31 @@ label{display:block;font-weight:700;font-size:calc(var(--fs) - 3px);margin:0 0 6
 .dotrow i{height:4px;flex:1;border-radius:999px;background:var(--ink-12)}
 .dotrow i.on{background:var(--t1)}
 
+/* screen lock */
+.lock{position:fixed;inset:0;z-index:95;background:var(--paper);display:flex;justify-content:center}
+.lock .inner{width:100%;max-width:400px;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
+.pindots{display:flex;gap:12px;justify-content:center;margin:26px 0 6px}
+.pindots i{width:15px;height:15px;border-radius:50%;background:var(--ink-12);display:block}
+.pindots i.on{background:var(--t1)}
+.pinmsg{text-align:center;color:var(--alert);font-weight:700;font-size:calc(var(--fs) - 2.5px);min-height:24px;margin:0 0 6px}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.pad button{background:var(--card);border:1px solid var(--edge);border-radius:18px;min-height:62px;
+  font-family:var(--display);font-weight:600;font-size:calc(var(--fs) + 5px);box-shadow:var(--shadow);
+  transition:transform .12s ease}
+.pad button:active{transform:scale(.94);background:var(--accent);color:var(--on-accent)}
+
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:16px;top:16px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:10px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
   .screen{scroll-behavior:auto}}
+.hello{display:flex;gap:14px;align-items:center}.tiles,.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile,.mini,.book{border:1px solid var(--edge);border-radius:18px;text-align:left;padding:10px;box-shadow:var(--shadow);background:var(--card);line-height:1.25}
+.mini b,.tile b{display:block;font-family:var(--display)}.mini .dish{height:110px;margin-bottom:8px}.grid1 .mini{width:100%;margin-bottom:8px}.grid1 .dish{height:160px}
+.tileart{width:100%;height:70px}.slide{display:flex;gap:10px;overflow-x:auto;margin-top:12px}.slide .mini{flex:0 0 72%}
+.book{min-height:130px;border-left:9px solid var(--ink);border-radius:6px 16px 16px 6px;display:flex;flex-direction:column;justify-content:space-between;font-family:var(--display)}
+.shelfin{padding:12px}.spines{display:flex;gap:3px;align-items:flex-end}.spines i{width:7px;height:26px;background:var(--t1);border-radius:2px}.spines i:nth-child(2){height:32px;background:var(--t2)}.spines i:nth-child(3){background:var(--t3)}
+.tabs button:nth-child(3) .ic{background:var(--accent);color:var(--on-accent);border-radius:50%;padding:6px;width:36px;height:36px}
 </style>
 </head>
 <body>
@@ -390,6 +389,7 @@ label{display:block;font-weight:700;font-size:calc(var(--fs) - 3px);margin:0 0 6
   <nav class="tabs" id="tabs" aria-label="Sections"></nav>
 </div>
 <div id="onb"></div>
+<div id="lock"></div>
 
 <script>
 "use strict";
@@ -456,141 +456,46 @@ function drawLogo(){ const el=document.getElementById('logo'); if(el) el.innerHT
    Outlined line art rather than flat shapes — the dark stroke is what
    makes them legible at thumbnail size and in every theme.
    ======================================================================= */
+const R='#E9573F',G='#5DAA5A',L='#B9DC82',Y='#FFC93C',B='#E2A458',D='#9A5B32',W='#FFFDF6',C='#F3E1B0',P='#F28C7E';
+const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,k,w=5)=>`<path d="${d}" fill="none" style="stroke:${k};stroke-width:${w}"/>`;
+const dots=(a,f,r=3)=>a.map(q=>c(q[0],q[1],r,f)).join('');
+const bowl=f=>p('M34 54a66 52 0 0 0 132 0z',W)+e(100,54,66,18,f);
+const plate=()=>e(100,66,82,44,W)+e(100,66,66,33,W);
+const bread=x=>p(`M${x} 48c-10-30 76-30 66 0v50h-66z`,B);
+const tom=(x,y)=>c(x,y,13,R)+dots([[x-5,y],[x+4,y-4],[x+3,y+5]],Y,2);
+const cuc=(x,y)=>c(x,y,13,G)+c(x,y,8,L)+dots([[x-3,y],[x+3,y-2],[x+1,y+4]],W,1.5);
+const lemon=(x,y)=>p(`M${x} ${y}a20 20 0 0 1 40 0z`,Y)+l(`M${x+20} ${y}v-16m0 16l-12-11m12 11l12-11`,W,2);
+const leaf=(x,y)=>p(`M${x} ${y}q12-18 26-4q-12 16-26 4z`,G);
+const speck=[[62,58],[75,50],[88,63],[70,74],[118,55],[132,66],[121,76],[140,52]];
+const drum=(x,y)=>p(`M${x} ${y}c28-30 62 2 34 24l-22 10-16 16c-10 4-16-6-8-12z`,D);
+const chick=a=>a.map(q=>c(q[0],q[1],8,C)).join('');
 const ART={
- toast:`
-  <path d="M36 56c0-16 10-24 30-24s30 8 30 24v32a8 8 0 0 1-8 8H44a8 8 0 0 1-8-8z" fill="var(--t2)"/>
-  <path d="M46 60c0-10 7-15 20-15s20 5 20 15v24a5 5 0 0 1-5 5H51a5 5 0 0 1-5-5z" fill="var(--t1)"/>
-  <circle cx="60" cy="63" r="6" fill="var(--t3)"/><circle cx="76" cy="75" r="5" fill="var(--t3)"/>
-  <path d="M104 56c0-16 10-24 30-24s30 8 30 24v32a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z" fill="var(--t2)"/>
-  <path d="M114 60c0-10 7-15 20-15s20 5 20 15v24a5 5 0 0 1-5 5h-30a5 5 0 0 1-5-5z" fill="var(--t1)"/>
-  <circle cx="129" cy="66" r="6" fill="var(--t3)"/><circle cx="145" cy="77" r="5" fill="var(--t3)"/>`,
-
- jar:`
-  <rect x="68" y="16" width="64" height="13" rx="5" fill="var(--t2)"/>
-  <rect x="76" y="29" width="48" height="9" fill="var(--t2)"/>
-  <path d="M72 38h56v50a12 12 0 0 1-12 12H84a12 12 0 0 1-12-12z" fill="var(--card)"/>
-  <path d="M72 62h56v26a12 12 0 0 1-12 12H84a12 12 0 0 1-12-12z" fill="var(--t1)"/>
-  <circle cx="88" cy="52" r="7" fill="var(--t3)"/><circle cx="108" cy="49" r="6" fill="var(--t2)"/>
-  <circle cx="118" cy="57" r="5" fill="var(--t3)"/>`,
-
- glass:`
-  <path d="M122 14 108 40" stroke="var(--t3)" stroke-width="9"/>
-  <path d="M74 30h52l-7 62a12 12 0 0 1-12 11H93a12 12 0 0 1-12-11z" fill="var(--t1)"/>
-  <path d="M76 48h48l-5.5 44a12 12 0 0 1-12 11H93.5a12 12 0 0 1-12-11z" fill="var(--t2)"/>
-  <circle cx="100" cy="72" r="8" fill="var(--t3)"/>`,
-
- beans:`
-  <ellipse cx="92" cy="46" rx="54" ry="12" fill="var(--t1)"/>
-  <path d="M38 46a54 44 0 0 0 108 0" fill="var(--card)"/>
-  <ellipse cx="76" cy="45" rx="11" ry="6.5" fill="var(--t2)"/>
-  <ellipse cx="103" cy="42" rx="11" ry="6.5" fill="var(--t2)"/>
-  <ellipse cx="90" cy="53" rx="10" ry="6" fill="var(--t2)"/>
-  <circle cx="117" cy="49" r="6.5" fill="var(--t3)"/>
-  <path d="M148 96a17 17 0 0 1 34 0z" fill="var(--t2)"/>
-  <path d="M165 96V79" stroke="var(--line)" stroke-width="2.6"/>`,
-
- panEggs:`
-  <path d="M126 55h52a7 7 0 0 1 0 14h-52z" fill="var(--t1)"/>
-  <circle cx="94" cy="60" r="44" fill="var(--t3)"/>
-  <ellipse cx="80" cy="54" rx="21" ry="16" fill="var(--card)"/>
-  <circle cx="80" cy="54" r="8" fill="var(--t2)"/>
-  <ellipse cx="110" cy="76" rx="18" ry="14" fill="var(--card)"/>
-  <circle cx="110" cy="76" r="7" fill="var(--t2)"/>`,
-
- tray:`
-  <rect x="26" y="30" width="148" height="70" rx="12" fill="var(--card)"/>
-  <rect x="36" y="40" width="128" height="50" rx="8" fill="var(--t2)"/>
-  <circle cx="60" cy="56" r="9" fill="var(--t1)"/><circle cx="86" cy="52" r="9" fill="var(--t1)"/>
-  <circle cx="112" cy="57" r="9" fill="var(--t1)"/><circle cx="138" cy="52" r="9" fill="var(--t1)"/>
-  <circle cx="72" cy="76" r="8" fill="var(--t1)"/><circle cx="100" cy="78" r="8" fill="var(--t1)"/>
-  <circle cx="128" cy="76" r="8" fill="var(--t3)"/>`,
-
- salad:`
-  <ellipse cx="100" cy="52" rx="66" ry="14" fill="var(--t1)"/>
-  <path d="M34 52a66 44 0 0 0 132 0" fill="var(--card)"/>
-  <path d="M60 30q16-12 26 4-14 14-26-4z" fill="var(--t1)"/>
-  <path d="M120 28q18-10 26 6-16 13-26-6z" fill="var(--t1)"/>
-  <circle cx="92" cy="40" r="11" fill="var(--t3)"/>
-  <path d="M100 56 122 44l10 16z" fill="var(--t2)"/>
-  <path d="M62 54 80 46l6 14z" fill="var(--t2)"/>`,
-
- pot:`
-  <path d="M74 20q0 8-6 12M100 16q0 9-6 13M126 20q0 8-6 12" stroke="var(--t1)" stroke-width="5" fill="none"/>
-  <ellipse cx="100" cy="44" rx="48" ry="9" fill="var(--t2)"/>
-  <path d="M52 44h96v40a16 16 0 0 1-16 16H68a16 16 0 0 1-16-16z" fill="var(--card)"/>
-  <path d="M52 62h96v22a16 16 0 0 1-16 16H68a16 16 0 0 1-16-16z" fill="var(--t2)"/>
-  <path d="M52 52H36a6 6 0 0 0 0 12h16M148 52h16a6 6 0 0 1 0 12h-16" fill="var(--card)"/>`,
-
- tunaBowl:`
-  <ellipse cx="94" cy="50" rx="56" ry="13" fill="var(--t1)"/>
-  <path d="M38 50a56 44 0 0 0 112 0" fill="var(--card)"/>
-  <ellipse cx="76" cy="48" rx="13" ry="8" fill="var(--t3)"/>
-  <ellipse cx="106" cy="45" rx="13" ry="8" fill="var(--t3)"/>
-  <ellipse cx="92" cy="58" rx="12" ry="7" fill="var(--t2)"/>
-  <path d="M136 96a16 16 0 0 1 32 0z" fill="var(--t2)"/>
-  <path d="M152 96V81" stroke="var(--line)" stroke-width="2.6"/>
-  <path d="M120 44q10-9 19-2-9 9-19 2z" fill="var(--t1)"/>`,
-
- wrap:`
-  <path d="M34 92 74 26l40 66z" fill="var(--t2)"/>
-  <path d="M46 84 74 40l28 44z" fill="var(--card)"/>
-  <path d="M54 76 74 48l20 28z" fill="var(--t1)"/>
-  <path d="M96 92 136 26l40 66z" fill="var(--t2)"/>
-  <path d="M108 84 136 40l28 44z" fill="var(--card)"/>
-  <path d="M116 76 136 48l20 28z" fill="var(--t3)"/>`,
-
- riceMound:`
-  <ellipse cx="100" cy="84" rx="66" ry="16" fill="var(--card)"/>
-  <path d="M56 78q10-42 44-42t44 42z" fill="var(--t2)"/>
-  <path d="M70 48q10-8 20 0M108 44q10-8 20 2M84 36q8-6 16 0" stroke="var(--t1)" stroke-width="6" fill="none"/>
-  <path d="M130 84a16 16 0 0 1 32 0z" fill="var(--card)"/>`,
-
- greens:`
-  <ellipse cx="100" cy="76" rx="70" ry="20" fill="var(--card)"/>
-  <circle cx="132" cy="62" r="14" fill="var(--t3)"/>
-  <circle cx="152" cy="72" r="11" fill="var(--t3)"/>
-  <path d="M42 70q30-12 62-4" stroke="var(--t1)" stroke-width="11" fill="none"/>
-  <path d="M46 58q30-13 62-5" stroke="var(--t1)" stroke-width="11" fill="none"/>
-  <path d="M52 46q28-13 58-5" stroke="var(--t1)" stroke-width="11" fill="none"/>
-  <path d="M62 82q26-8 54-2" stroke="var(--t2)" stroke-width="10" fill="none"/>`,
-
- chicken:`
-  <rect x="26" y="32" width="148" height="68" rx="12" fill="var(--card)"/>
-  <path d="M66 48a20 20 0 1 1 22 30l-22 16a8 8 0 0 1-10-12l14-18z" fill="var(--t2)"/>
-  <path d="M120 44 138 56l-8 20-22-4z" fill="var(--t1)"/>
-  <path d="M138 78l18 6-6 14-18-6z" fill="var(--t1)"/>
-  <circle cx="100" cy="86" r="8" fill="var(--t3)"/>`,
-
- pasta:`
-  <ellipse cx="100" cy="66" rx="72" ry="36" fill="var(--card)"/>
-  <ellipse cx="100" cy="66" rx="52" ry="26" fill="var(--t3)"/>
-  <path d="M62 60q13-11 26-3t26-3 24 5" stroke="var(--t2)" stroke-width="6.5" fill="none"/>
-  <path d="M62 70q13-11 26-3t26-3 24 5" stroke="var(--t2)" stroke-width="6.5" fill="none"/>
-  <path d="M66 80q13-10 26-3t26-3 20 4" stroke="var(--t2)" stroke-width="6.5" fill="none"/>
-  <path d="M78 50q11-9 20-1-9 9-20 1z" fill="var(--t1)"/>
-  <path d="M116 48q11-9 20-1-9 9-20 1z" fill="var(--t1)"/>`,
-
- fish:`
-  <ellipse cx="100" cy="66" rx="72" ry="34" fill="var(--card)"/>
-  <path d="M54 66c14-22 48-22 62 0-14 22-48 22-62 0z" fill="var(--t1)"/>
-  <path d="M116 66 142 48v36z" fill="var(--t1)"/>
-  <circle cx="70" cy="60" r="4" fill="var(--line)"/>
-  <path d="M84 56q10 10 20 0M84 74q10-10 20 0" stroke="var(--line)" stroke-width="3" fill="none" opacity=".45"/>
-  <circle cx="142" cy="82" r="11" fill="var(--t2)"/>`,
-
- /* non-food marks, used to colour list rows */
- book:`<path d="M42 30h44a14 14 0 0 1 14 14v56a14 14 0 0 0-14-12H42z" fill="var(--t1)"/>
-  <path d="M158 30h-44a14 14 0 0 0-14 14v56a14 14 0 0 1 14-12h44z" fill="var(--t2)"/>`,
- spark:`<path d="M100 22l14 34 34 14-34 14-14 34-14-34-34-14 34-14z" fill="var(--t2)"/>
-  <circle cx="150" cy="34" r="9" fill="var(--t3)"/><circle cx="52" cy="88" r="7" fill="var(--t1)"/>`,
- chat:`<path d="M40 34h104a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H84l-28 20V92H40a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12z" fill="var(--t1)"/>
-  <circle cx="70" cy="63" r="6" fill="var(--line)"/><circle cx="92" cy="63" r="6" fill="var(--line)"/><circle cx="114" cy="63" r="6" fill="var(--line)"/>`,
- grid:`<rect x="34" y="24" width="64" height="40" rx="8" fill="var(--t1)"/>
-  <rect x="104" y="24" width="62" height="40" rx="8" fill="var(--t2)"/>
-  <rect x="34" y="70" width="62" height="38" rx="8" fill="var(--t3)"/>
-  <rect x="102" y="70" width="64" height="38" rx="8" fill="var(--t1)"/>`
-};
-
+ toast:bread(26)+bread(108)+e(59,66,25,24,W)+e(141,66,25,24,W)+dots(speck,G)+tom(60,84)+cuc(142,83),
+ jar:`<rect x="66" y="8" width="68" height="14" rx="5" fill="${R}"/>`+p('M70 22h60v80q0 12-12 12H82q-12 0-12-12z',W)+p('M70 62h60v40q0 12-12 12H82q-12 0-12-12z',C)+dots([[82,74],[104,86],[92,100],[118,72],[116,102]],B)+c(86,52,10,Y)+c(108,50,11,R)+c(122,58,7,D),
+ glass:l('M124 4L106 40',R,8)+p('M68 26h64l-10 82q-1 8-9 8H87q-8 0-9-8z',C)+e(100,26,32,6,W)+p('M142 30q18 38-22 56q22-28 10-52z',Y),
+ beans:bowl(C)+[[62,52],[86,46],[112,50],[138,55],[78,62],[118,63]].map(q=>e(q[0],q[1],11,7,D)).join('')+lemon(152,108)+leaf(86,56),
+ panEggs:p('M140 54h52v13h-52z',D)+c(92,62,54,'#555')+c(92,62,44,R)+e(72,48,21,18,W)+c(72,48,8,Y)+e(110,76,21,18,W)+c(110,76,8,Y)+leaf(98,40),
+ tray:p('M22 26h156v84H22z',W)+chick(speck.map(q=>[q[0]*1.3-30,q[1]]))+chick([[62,92],[98,88],[134,94]])+lemon(132,106),
+ salad:bowl(L)+tom(72,50)+cuc(108,46)+p('M122 62l30-24 4 30z',B)+p('M46 56l22-22 8 26z',B)+leaf(84,66)+dots([[96,62],[138,52]],'#8E2C48'),
+ pot:l('M76 8q10 10 0 22M102 4q10 10 0 22M128 8q10 10 0 22','#aaa',4)+p('M40 46h-18v14h22M160 46h18v14h-22','#888')+p('M44 42h112v54q0 18-18 18H62q-18 0-18-18z','#888')+e(100,42,56,14,'#F2943A')+lemon(80,46),
+ tunaBowl:bowl(W)+[[68,52],[92,60],[132,48],[120,63]].map(q=>e(q[0],q[1],9,6,C)).join('')+p('M86 40l30 6-8 16-28-6z',P)+l('M60 42q14 10 28 0M120 56q14 10 28 0','#8E4A8E',4)+leaf(100,44),
+ wrap:p('M20 70q0-44 80-44t80 44z',B)+l('M28 72q14-10 28 0t28 0t28 0t28 0t28 0',G,12)+p('M26 76h148v13H26z',W)+l('M45 76v13M75 76v13M105 76v13M135 76v13',D,3)+p('M30 89h140v9H30z',R)+p('M22 98h156q-6 18-30 18H52q-24 0-30-18z',B),
+ riceMound:plate()+p('M46 80q8-56 54-56t54 56q-54 18-108 0z',C)+dots(speck,D)+l('M68 44q14-12 28 0M100 34q14-8 26 8M84 58q14-10 30 0',D,6),
+ greens:plate()+l('M50 56l64-14M56 68l70-12M50 80l66-10M70 90l64-14',G,9)+tom(140,70)+c(96,62,9,R),
+ chicken:p('M20 24h160v90H20z',W)+drum(46,48)+drum(102,40)+[[42,96],[92,100],[158,90],[160,44]].map(q=>e(q[0],q[1],13,10,Y)).join(''),
+ pasta:plate()+l('M55 62q20-24 40 0t46-4M54 72q22 22 46 0t44 2M70 52q30-14 56 6M68 82q30 12 60-4',Y,6)+dots([[84,66],[118,62],[104,80]],R,9)+leaf(92,50),
+ fish:plate()+p('M42 66q44-44 92 0q-48 44-92 0z','#9DC3D6')+p('M130 66l34-24v48z','#9DC3D6')+c(64,58,4,'#222')+l('M82 46q14 20 0 40','#4C7D94',3)+lemon(104,104),
+ manakish:c(100,62,54,B)+c(100,62,43,'#7C8A3A')+dots(speck.concat([[100,40],[96,86],[60,66]]),C,2.5)+l('M100 8v108','#FFF3D0',2),
+ tabbouleh:bowl('#3F8F46')+dots(speck.map(q=>[q[0],q[1]-9]),L,4)+dots([[60,52],[92,46],[108,62],[142,52],[80,62]],R,5)+lemon(140,110),
+ hummus:plate()+e(100,66,58,29,C)+l('M70 66q4-20 34-18t24 18q-6 14-28 10t-12-12',B,4)+e(100,62,15,7,'#C9A227')+chick([[94,62],[108,60]])+dots([[66,56],[136,74],[122,48]],R),
+ fasolia:bowl('#D9482F')+[[60,52],[84,46],[108,56],[134,50],[92,64],[122,66]].map(q=>e(q[0],q[1],11,7,W)).join('')+leaf(70,62),
+ kafta:plate()+l('M42 48l100 40M62 38l100 40','#C9C9C9',3)+l('M58 55l68 27M78 45l68 27',D,17)+tom(56,84)+leaf(132,44),
+ taouk:plate()+l('M34 40l120 56','#B98A55',4)+[[54,49],[78,60],[102,71],[126,83]].map((q,i)=>`<rect x="${q[0]-12}" y="${q[1]-12}" width="24" height="24" rx="6" fill="${i%2?'#F0A63E':'#E98A2E'}"/>`).join('')+c(148,52,14,W)+lemon(40,98),
+ fatteh:bowl(W)+p('M50 52l18-20 8 24zM118 46l26-14-4 28z',B)+chick([[88,50],[106,58],[76,60],[128,62]])+dots([[96,44],[116,50],[66,54],[140,54]],R),
+ pudding:p('M56 46h88l-10 56q-2 10-12 10H78q-10 0-12-10z','#BFE3EE')+e(100,46,44,12,W)+dots([[84,46],[98,42],[112,48],[100,50]],G)+c(122,44,6,P),
+ book:p('M42 30h44a14 14 0 0 1 14 14v56a14 14 0 0 0-14-12H42z',G)+p('M158 30h-44a14 14 0 0 0-14 14v56a14 14 0 0 1 14-12h44z',Y),
+ spark:p('M100 22l14 34 34 14-34 14-14 34-14-34-34-14 34-14z',Y),
+ grid:p('M34 24h64v40H34zM102 70h64v38h-64z',G)+p('M104 24h62v40h-62z',Y)+p('M34 70h62v38H34z',P)};
 /* panel tints rotate so neighbouring blocks never share a colour */
 const panel=i=>`var(--p${(i%4)+1})`;
 
@@ -676,7 +581,7 @@ const RECIPES=[
  {id:'batch', meal:'lunch', art:'tray', title:"One pot of chickpeas, four days of lunches", time:"30 min",
   has:[],
   blurb:"Cook once on Sunday, then it is just assembly.",
-  ing:["2 tins of chickpeas, drained","Olive oil","2 tsp cumin","1 tsp paprika","Salt","Lemons","Parsley","Whatever grain you have — rice, bulgur, couscous"],
+  ing:["2 tins of chickpeas, drained","Olive oil","2 tsp cumin","1 tsp paprika","Salt","Lemons","Parsley","Whatever grain you have — rice or quinoa"],
   steps:["Heat the oven to 200°C. Dry the chickpeas on a towel — wet ones steam instead of crisping.",
          "Toss with oil, cumin, paprika and salt. Roast 25 minutes, shaking the tray once.",
          "Cook a big pot of your grain at the same time.",
@@ -716,7 +621,7 @@ const RECIPES=[
   why:"Tuna brings protein and omega-3, the beans bring fibre and slow carbs. It keeps you going far longer than a sandwich of the same size."},
 
  {id:'halloumi', meal:'lunch', art:'wrap', title:"Halloumi and tomato sandwich", time:"10 min",
-  has:['dairy','gluten'],
+  has:['dairy','gluten','sesame'],
   blurb:"Ten minutes and it is better than anything you would buy.",
   ing:["Flatbread or a roll","Halloumi, sliced","1 tomato","Cucumber","Mint leaves","Olive oil","Za'atar or dried oregano","Lemon"],
   steps:["Dry-fry the halloumi in a hot pan, no oil, until it is properly brown on both sides.",
@@ -779,10 +684,19 @@ const RECIPES=[
          "Mix the garlic, lemon juice, oil, salt and pepper into a rough sauce.",
          "Lay the fish on the potatoes, spoon the sauce over, and roast 12–14 more minutes.",
          "It is done when it flakes with light pressure. Herbs over the top."],
-  why:"White fish is lean protein and the oil and potatoes bring the fat and carbohydrate with it. Cooking it on the potatoes means nothing that comes off it is wasted."}
+  why:"White fish is lean protein and the oil and potatoes bring the fat and carbohydrate with it. Cooking it on the potatoes means nothing that comes off it is wasted."},
+ {id:'manakish',meal:'breakfast',art:'manakish',title:"Manakish za'atar",time:'15 min',has:['gluten','sesame'],blurb:'A Lebanese home favourite.',ing:['Flatbread or dough', "3 tbsp za'atar", '4 tbsp olive oil'],steps:["Mix the za'atar and oil.", 'Spread over the bread.', 'Bake at 220°C for 6–8 minutes.'],why:'Familiar, filling and easy to share.'},
+ {id:'fatteh',meal:'breakfast',art:'fatteh',title:'Fatteh hummus',time:'20 min',has:['gluten','dairy','sesame'],blurb:'A Lebanese home favourite.',ing:['1 tin chickpeas', 'Toasted bread', 'Yoghurt', 'Tahini', 'Garlic, lemon, salt'],steps:['Warm the chickpeas.', 'Mix yoghurt, tahini, garlic, lemon and salt.', 'Layer bread, chickpeas, then sauce.'],why:'Familiar, filling and easy to share.'},
+ {id:'tabbouleh',meal:'lunch',art:'tabbouleh',title:'Tabbouleh',time:'25 min',has:['gluten'],blurb:'A Lebanese home favourite.',ing:['2 bunches parsley', 'Mint', 'Tomatoes', 'Spring onion', 'Fine bulgur', 'Lemon, olive oil, salt'],steps:['Soak the bulgur in the lemon juice.', 'Chop everything finely.', 'Toss with oil and salt.'],why:'Familiar, filling and easy to share.'},
+ {id:'fasolia',meal:'lunch',art:'fasolia',title:'Fasolia (white bean stew)',time:'30 min',has:[],blurb:'A Lebanese home favourite.',ing:['2 tins white beans', '1 tin tomatoes', 'Onion, garlic', 'Olive oil, coriander, salt'],steps:['Soften the onion and garlic.', 'Add tomatoes and beans.', 'Simmer 20 minutes, finish with coriander.'],why:'Familiar, filling and easy to share.'},
+ {id:'kafta',meal:'dinner',art:'kafta',title:'Kafta and tomato tray',time:'40 min',has:['meat'],blurb:'A Lebanese home favourite.',ing:['500g minced beef or lamb', 'Parsley and onion', 'Tomatoes', 'Potatoes', 'Salt, seven spice, oil'],steps:['Roast sliced potatoes 15 minutes at 200°C.', 'Mix meat, parsley, onion and spice; shape fingers.', 'Add with the tomatoes and roast until cooked right through, about 20 minutes.'],why:'Familiar, filling and easy to share.'},
+ {id:'taouk',meal:'dinner',art:'taouk',title:'Shish taouk',time:'35 min + marinade',has:['meat','dairy'],blurb:'A Lebanese home favourite.',ing:['Chicken breast cubes', 'Yoghurt', 'Garlic, lemon', 'Paprika, salt, oil'],steps:['Marinate the chicken in the fridge for an hour.', 'Thread onto skewers.', 'Grill, turning, until no pink remains.'],why:'Familiar, filling and easy to share.'},
+ {id:'hummus',meal:'snack',art:'hummus',title:'Hummus from a tin',time:'10 min',has:['sesame'],blurb:'A Lebanese home favourite.',ing:['1 tin chickpeas', '3 tbsp tahini', 'Lemon, garlic, salt', 'Cold water, olive oil'],steps:['Blend the chickpeas, tahini, lemon, garlic and salt.', 'Add cold water until smooth.', 'Top with olive oil.'],why:'Familiar, filling and easy to share.'},
+ {id:'rizhaleeb',meal:'snack',art:'pudding',title:'Riz bi haleeb',time:'40 min + chilling',has:['dairy'],blurb:'A Lebanese home favourite.',ing:['Half a cup short rice', '1 litre milk', 'Sugar', 'Orange blossom water'],steps:['Simmer the rice in a little water until soft.', 'Add milk and sugar; stir until thick.', 'Add orange blossom water and chill.'],why:'Familiar, filling and easy to share.'}
 ];
 
 const MEALS=[
+  {id:'snack',label:'Snacks',when:'Any time'},
   {id:'breakfast', label:'Breakfast', when:'Morning'},
   {id:'lunch',     label:'Lunch',     when:'Midday'},
   {id:'dinner',    label:'Dinner',    when:'Evening'}
@@ -1017,6 +931,18 @@ const ARTICLES=[
 ];
 
 const QUOTES=[
+ "Some days showing up is the whole win.",
+ "You can be a work in progress and still be enough today.",
+ "Food is also teta's kitchen, birthdays and Sunday lunch.",
+ "Speak to yourself like you would to your best friend.",
+ "Your worth has never fitted on a label.",
+ "Energy is for living, not just for getting through.",
+ "Trying a new food counts as an adventure.",
+ "A bad day is one day, not a verdict.",
+ "Asking for help is a strong move.",
+ "Sleep is not lazy.",
+ "Move because it feels good to be able to.",
+ "Sahtein. Enjoy your food.",
  "You do not have to earn the food you eat.",
  "Rest is not something you qualify for by being productive first.",
  "Your body is the thing you experience life with. It is not a project.",
@@ -1147,7 +1073,7 @@ function okToEat(r){
 function mealOptions(meal){
   const all=RECIPES.filter(r=>r.meal===meal);
   const safe=all.filter(okToEat);
-  return safe.length?{list:safe,filtered:false}:{list:all,filtered:true};
+  return {list:safe,filtered:false};
 }
 /* today's pick, plus the rest as swaps — rotates on its own every day */
 function mealToday(meal,salt){
@@ -1296,16 +1222,10 @@ const ICONS={
   you:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
   ask:'<path d="M20.5 12c0 4.1-3.8 7.4-8.5 7.4a9.7 9.7 0 0 1-2.6-.35L4.5 20.5l1.3-3.6A7 7 0 0 1 3.5 12c0-4.1 3.8-7.4 8.5-7.4s8.5 3.3 8.5 7.4z"/>'
 };
-const TABS=[
-  {id:'home', label:'Today'},
-  {id:'food', label:'Food'},
-  {id:'move', label:'Move'},
-  {id:'learn',label:'Learn'},
-  {id:'you',  label:'You'}
-];
+const TABS=[{id:'food',label:'Food'},{id:'move',label:'Move'},{id:'home',label:'Home'},{id:'learn',label:'Learn'},{id:'you',label:'You'}];
 const PARENT={article:'learn', myths:'learn', ask:'learn', daily:'home',
               recipe:'food', movedet:'move',
-              themes:'you', saved:'you', checkin:'you', voices:'you'};
+              themes:'you', saved:'you', checkin:'you', voices:'you', lock:'you'};
 
 let route={view:'home',arg:null};
 const toTop=()=>{ const m=document.getElementById('main'); if(m) m.scrollTop=0; };
@@ -1436,101 +1356,30 @@ function onbFinish(){
    TODAY
    ======================================================================= */
 let heroIndex=0;
+let quoteShift=0;
 function viewHome(){
-  const s=streak();
-  const m=MYTHS[(heroIndex+todayKey())%MYTHS.length];
-  const quote=pickDaily(QUOTES,7);
-  const article=pickDaily(ARTICLES,13);
-  const b=mealToday('breakfast',31), l=mealToday('lunch',37), d=mealToday('dinner',41);
-  const q=Store.get('quiz',{});
-  const done=q.day===dayStr()?Object.keys(q.answers||{}).length:0;
-
+  const m=MYTHS[(heroIndex+todayKey())%MYTHS.length], quote=QUOTES[(todayKey()+quoteShift)%QUOTES.length];
+  const tile=(t,art,to,i)=>`<button class="tile" style="background:var(--p${i})" onclick="go('${to}')">${dish(art,'tileart',i-1)}<b>${t}</b></button>`;
   return `
-  <section style="margin-bottom:22px">
-    <p class="lbl" style="margin:0">${esc(greeting())}</p>
-    <h1 style="margin-top:4px">Today</h1>
-    ${s.count>1?`<p class="lede">${s.count} days in a row.</p>`:''}
-  </section>
-
-  <section class="myth-hero">
-    <p class="lbl">Something you have probably been told</p>
-    <p style="margin:0"><span class="claim">${esc(m.claim)}</span></p>
-    <p class="fix">${esc(m.fix)}</p>
-    <button class="btn ghost" style="margin-top:16px" onclick="heroIndex++;render()">Show me another</button>
-  </section>
-
-  <section>
-    <div class="quote"><p class="lbl">Today's line</p><p>${esc(quote)}</p></div>
-  </section>
-
-  <section>
-    <h2>Eating today</h2>
-    <p class="lede">New every morning. Tap to cook, or swap it out.</p>
-    <div style="margin-top:12px">
-      ${[['breakfast',b],['lunch',l],['dinner',d]].map(([k,mm],i)=>{
-        const label=MEALS.find(x=>x.id===k).label;
-        if(!mm) return row(label,'Nothing matches what you avoid',`go('food')`);
-        return row(mm.pick.title, label+', '+mm.pick.time, `go('recipe','${mm.pick.id}')`,
-                   thumb(mm.pick.art,i));
-      }).join('')}
-    </div>
-  </section>
-
-  <section>
-    <h2>Five minutes</h2>
-    <div style="margin-top:12px">
-      ${row("Today's quiz and crossword", done===5?'Quiz done — crossword still open':`${done} of 5 answered`, `go('daily')`, thumb('grid',1))}
-      ${row(article.title, article.read+' read', `go('article','${article.id}')`, thumb('book',2))}
-      ${row('Ask the monkey', 'The questions you would rather not say out loud', `go('ask')`, thumb('chat',3))}
-    </div>
-  </section>
-
-  <section>
-    <div class="note"><p><strong>This app is information, not medical advice.</strong> It cannot know your health or your history. For anything about your own body, talk to a doctor.</p></div>
-  </section>`;
+  <section class="hello">${monkey(64,20)}<div><p class="lbl" style="margin:0">${greeting()}</p><h1>Ready for today?</h1><p class="lbl" style="margin:4px 0 0">${streak().count||1} day streak ✨</p></div></section>
+  <section><div class="quote"><p>${esc(quote)}</p><button class="btn ghost" style="margin-top:12px" onclick="quoteShift++;render()">Another one</button></div></section>
+  <section><h2>On the menu</h2><div class="slide">${['breakfast','lunch','dinner'].map((k,i)=>{const x=mealToday(k,31+i*5);return x?`<button class="mini" onclick="go('recipe','${x.pick.id}')">${dish(x.pick.art,'dish',i)}<b>${esc(x.pick.title)}</b><span class="lbl">${k}</span></button>`:''}).join('')}</div></section>
+  <section class="tiles">${tile('Daily puzzle','grid','daily',2)}${tile('Library','book','learn',3)}${tile('Get moving','spark','move',4)}${tile('Recipes','hummus','food',1)}</section>
+  <section class="card"><p class="lbl">Myth or fact? Myth.</p><p><span class="claim">${esc(m.claim)}</span></p><p>${esc(m.fix)}</p><button class="btn ghost" onclick="heroIndex++;render()">Next myth</button></section>
+  <section class="note"><p>Information, not medical advice. For anything about your own body, talk to a doctor.</p></section>`;
 }
 
-/* =======================================================================
-   FOOD
-   ======================================================================= */
+let foodTab='today', filterOpen=false;
 function viewFood(){
-  const p=profile();
-  const av=avoids();
+  const av=avoids(), keys=['breakfast','lunch','dinner','snack'];
+  const card=(r,i)=>`<button class="mini" onclick="go('recipe','${r.id}')">${dish(r.art,'dish',i)}<b>${esc(r.title)}</b><span class="lbl">${r.time}</span></button>`;
+  const body=foodTab==='today'
+    ? keys.slice(0,3).map((k,i)=>{const x=mealToday(k,31+i*5);return `<section><h2 style="text-transform:capitalize;margin-bottom:10px">${k}</h2>${x?`<div class="grid1">${card(x.pick,i)}</div>${x.others.length?`<button class="btn ghost" onclick="swapMeal('${k}','${x.others[x.others.length-1].id}')">Swap ↻</button>`:''}`:'<p class="note">Nothing matches your filters.</p>'}</section>`}).join('')
+    : `<div class="grid2">${mealOptions(foodTab).list.map(card).join('')||'<p class="note">Nothing matches your filters.</p>'}</div>`;
   return `
-  <section>
-    <h1>Food</h1>
-    <p class="lede">Quick, cheap and actually filling. No portion sizes — if you are still hungry, the answer is more of it.</p>
-    ${av.length?`<p style="margin-top:12px">${av.map(a=>`<span class="flag">No ${esc(AVOID.find(x=>x.id===a).label.toLowerCase())}</span>`).join('')}</p>
-      <button class="btn ghost" style="padding:8px 14px;font-size:14px;min-height:40px" onclick="go('themes')">Change</button>`:''}
-  </section>
-
-  ${MEALS.map((meal,mi)=>{
-    const mm=mealToday(meal.id, meal.id==='breakfast'?31:meal.id==='lunch'?37:41);
-    if(!mm) return `<section><h2>${esc(meal.label)}</h2>
-      <div class="note" style="margin-top:12px"><p>Nothing in here fits everything you avoid. Tell me in the You tab and I will widen it, or browse the full list below.</p></div></section>`;
-    return `
-    <section>
-      <div class="mealhead"><h2>${esc(meal.label)}</h2><span class="when">${esc(meal.when)}</span></div>
-      ${mm.filtered?`<div class="note" style="margin-bottom:12px"><p>Nothing here avoids everything on your list, so these all contain something you said you skip. Check before you cook.</p></div>`:''}
-      <button class="card" style="width:100%;text-align:left;padding:0;overflow:hidden;border:1px solid var(--edge)"
-              onclick="go('recipe','${mm.pick.id}')">
-        ${dish(mm.pick.art,'dish',mi)}
-        <span style="display:block;padding:0 16px 16px">
-          <span style="display:block;font-family:var(--display);font-weight:600;font-size:18px;line-height:1.25">${esc(mm.pick.title)}</span>
-          <span style="display:block;font-size:14.5px;color:var(--ink-70);margin-top:5px">${esc(mm.pick.blurb)}</span>
-          <span style="display:block;font-size:13px;color:var(--ink-45);margin-top:7px">${esc(mm.pick.time)}</span>
-        </span>
-      </button>
-      ${mm.others.length?`
-        <p class="lbl" style="margin:16px 0 8px">Swap it for</p>
-        ${mm.others.map((r,ri)=>row(r.title, r.time, `swapMeal('${meal.id}','${r.id}')`, thumb(r.art,mi+ri+1))).join('')}
-      `:''}
-    </section>`;
-  }).join('')}
-
-  <section>
-    <div class="note"><p>Meals change on their own every morning, based on your device's date. Swapping one only changes today.</p></div>
-  </section>`;
+  <section class="mealhead"><h1>Food</h1><button class="pill" aria-expanded="${filterOpen}" onclick="filterOpen=!filterOpen;render()">Filter${av.length?' ('+av.length+')':''}</button></section>
+  ${filterOpen?`<section class="card"><div class="pillrow">${AVOID.map(a=>`<button class="pill" aria-pressed="${av.includes(a.id)}" onclick="toggleAvoid('${a.id}')">No ${a.label.toLowerCase()}</button>`).join('')}</div><p class="lbl" style="margin-top:10px">Real allergy? Always check labels too.</p></section>`:''}
+  <div class="pillrow" style="margin-bottom:18px">${['today',...keys].map(k=>`<button class="pill" style="text-transform:capitalize" aria-pressed="${foodTab===k}" onclick="foodTab='${k}';render()">${k==='snack'?'snacks':k}</button>`).join('')}</div>${body}`;
 }
 
 function viewRecipe(id){
@@ -1572,37 +1421,11 @@ function toggleSave(key){ has('saved',key)?unmark('saved',key):mark('saved',key)
    ======================================================================= */
 let moveFilter={mins:null,mood:null};
 function viewMove(){
-  let list=MOVES.slice();
-  if(moveFilter.mins) list=list.filter(m=>m.mins<=moveFilter.mins);
-  if(moveFilter.mood) list=list.filter(m=>m.mood.includes(moveFilter.mood));
-  return `
-  <section>
-    <h1>Move</h1>
-    <p class="lede">Sorted by how long you have and how you feel — not by your body. Nothing here is payment for eating.</p>
-  </section>
-
-  <section>
-    <p class="lbl">How long have you got?</p>
-    <div class="pillrow">
-      ${[[10,'10 min'],[25,'Half an hour'],[60,'Longer']].map(([v,t])=>
-        `<button class="pill" aria-pressed="${moveFilter.mins===v}" onclick="setMove('mins',${v})">${t}</button>`).join('')}
-    </div>
-    <p class="lbl" style="margin-top:18px">How do you feel?</p>
-    <div class="pillrow">
-      ${MOODS.map(m=>`<button class="pill" aria-pressed="${moveFilter.mood===m.id}"
-        onclick="setMove('mood','${m.id}')">${esc(m.label)}</button>`).join('')}
-    </div>
-    ${(moveFilter.mins||moveFilter.mood)?`<p style="margin-top:14px"><button class="btn ghost" style="padding:8px 14px;font-size:14px;min-height:40px" onclick="moveFilter={mins:null,mood:null};render()">Clear</button></p>`:''}
-  </section>
-
-  <section>
-    ${list.length?list.map((m,i)=>row(m.title, m.mins+' min'+(has('moved',m.id)?' · done':''), `go('movedet','${m.id}')`, thumb('spark',i))).join('')
-      :`<div class="note"><p>Nothing matches both of those. Try clearing one.</p></div>`}
-  </section>
-
-  <section>
-    <div class="note"><p><strong>If movement has started feeling compulsory</strong> — guilt on rest days, training to cancel out a meal — that is worth saying out loud. There is a piece about it in Learn.</p></div>
-  </section>`;
+  const list=MOVES.filter(m=>!moveFilter.mood||m.mood.includes(moveFilter.mood));
+  return `<section><h1>Move</h1><p class="lede">How do you feel?</p></section>
+  <section class="pillrow">${MOODS.map(m=>`<button class="pill" aria-pressed="${moveFilter.mood===m.id}" onclick="setMove('mood','${m.id}')">${m.label}</button>`).join('')}</section>
+  <section>${list.map(m=>row(m.title,m.mins+' min'+(has('moved',m.id)?' · done':''),`go('movedet','${m.id}')`)).join('')}</section>
+  <details class="acc" ${Ped.on?'open':''}><summary>Count a walk<span class="plus">+</span></summary>${pedBlock()}</details>`;
 }
 function setMove(k,v){ moveFilter[k]=moveFilter[k]===v?null:v; render(); }
 
@@ -1628,33 +1451,14 @@ function viewMoveDet(id){
 /* =======================================================================
    LEARN
    ======================================================================= */
+let openShelf='';
 function viewLearn(){
-  return `
-  <section>
-    <h1>Learn</h1>
-    <p class="lede">Short reads, the things people repeat that are not true, and somewhere to ask anything.</p>
-  </section>
-  <section>
-    <h2>Reads</h2>
-    <div style="margin-top:12px">
-      ${ARTICLES.map((a,i)=>row(a.title, a.read+' read'+(has('read',a.id)?' · read':''), `go('article','${a.id}')`, thumb('book',i))).join('')}
-    </div>
-  </section>
-  <section>
-    <h2>Not true</h2>
-    <p class="lede">Tap one to see why.</p>
-    <div style="margin-top:12px">
-      ${MYTHS.map(m=>`
-        <details class="acc">
-          <summary>${esc(m.claim)}<span class="plus" aria-hidden="true">+</span></summary>
-          <p class="ans">${esc(m.fix)}</p>
-        </details>`).join('')}
-    </div>
-  </section>
-  <section>
-    ${row('Ask the monkey','Anything you would rather not say out loud',`go('ask')`, thumb('chat',0))}
-    ${row('Stories','Anonymous, from people who have been through it',`go('voices')`, thumb('spark',2))}
-  </section>`;
+  const shelf=(id,name,inner)=>`<details class="acc shelf" ${openShelf===id?'open':''} ontoggle="if(this.open)openShelf='${id}'"><summary><span class="spines"><i></i><i></i><i></i></span>${name}<span class="plus">+</span></summary><div class="shelfin">${inner}</div></details>`;
+  const books=ids=>`<div class="grid2">${ids.map((id,i)=>{const a=ARTICLES.find(x=>x.id===id);return `<button class="book" style="background:var(--p${i%4+1})" onclick="go('article','${id}')"><b>${esc(a.title)}</b><span class="lbl">${a.read}${has('read',id)?' · read':''}</span></button>`}).join('')}</div>`;
+  return `<section><h1>The library</h1><p class="lede">Pick a shelf.</p></section>
+  ${shelf('body','Your body',books(['teens','restrict']))}${shelf('mind','Mind and feeds',books(['signs','feeds']))}${shelf('move','Movement',books(['move']))}
+  ${shelf('myth','Myth busting',MYTHS.map(m=>`<details class="acc"><summary>${esc(m.claim)}<span class="plus">+</span></summary><p class="ans">${esc(m.fix)}</p></details>`).join(''))}
+  ${row('Stories','From people who have been through it',`go('voices')`)}`;
 }
 
 function viewArticle(id){
@@ -1843,107 +1647,6 @@ function paint(grid){
 /* =======================================================================
    ASK
    ======================================================================= */
-let chatLog=[{role:'bot',text:"Hi. Ask me anything about food, bodies, periods, energy, or something you read online that did not sound right.\n\nTwo things first: I am not a doctor, and I will not give you calorie numbers or weight advice — not to be cagey, but because those are the things most likely to make someone feel worse."}];
-
-const RISKY=['kill myself','killing myself','suicide','suicidal','end my life','want to die',
-  'dont want to be here','do not want to be here','hurt myself','hurting myself','self harm','selfharm','cut myself',
-  'starve myself','starving myself','stopped eating','havent eaten','have not eaten','not eaten in',
-  'skipping meals','skipped meals','purge','purging','make myself sick','making myself sick',
-  'throw up after','throwing up after','vomit after','laxative','laxatives'];
-const CRISIS_REPLY="I am glad you said that, and I do not want to just hand you an article.\n\nPlease talk to someone today. Embrace Lifeline in Lebanon is 1564 — free and confidential. A doctor or school counsellor is also a completely reasonable place to start, and Talk to someone at the top of the screen has both.\n\nYou are not being dramatic and you are not wasting anyone's time. That is what the line is for.";
-
-const FALLBACK=[
- {k:['carb','carbs','carbohydrate','bread','rice','pasta'],
-  a:"Carbs are your main fuel, and your brain runs almost entirely on them. Cutting them is one of the most common reasons people feel foggy and irritable through a school day.\n\nBread, rice and pasta are not a problem to manage. They are the part of the meal that keeps you going."},
- {k:['fat','fats','oil','butter','tahini'],
-  a:"Dietary fat builds the wall around every cell you have, carries vitamins A, D, E and K, and is a raw material for the hormones that run your cycle.\n\nEating very little of it as a teenager can stop periods altogether. Olive oil, tahini, nuts, yoghurt and eggs are all doing real work."},
- {k:['detox','cleanse','flat tummy','skinny tea'],
-  a:"Your liver and kidneys detox your blood continuously, and no tea improves on that. Most detox teas are laxatives — they move water through your gut, which changes the scale and nothing else."},
- {k:['tired','exhaust','iron','ferritin','anemia','anaemia','fatigue'],
-  a:"Tiredness that sleep does not fix is worth a blood test rather than a diet change. Iron deficiency is very common once periods start.\n\nAsk about ferritin, not just haemoglobin — ferritin drops first, so it catches the problem earlier."},
- {k:['period','cycle','menstrual','missed','irregular'],
-  a:"Periods stopping or going irregular is worth taking to a doctor rather than waiting out. It can happen when you are eating less than your body is using, including when your weight looks completely unchanged."},
- {k:['hate my body','ugly','disgusting','my body','look fat','feel fat'],
-  a:"That is a horrible way to feel, and I am not going to try to argue you out of it with facts about bodies, because that rarely works.\n\nHow you feel about your body moves around a lot depending on sleep, stress, your cycle and what you have been looking at — which means the feeling is not a reliable measurement of anything.\n\nIf it is loud most days, that is worth telling someone."},
- {k:['diet','lose weight','calories','how many calories','weight','bmi','portion'],
-  a:"I do not give calorie numbers or weight advice, and I would rather say why than dodge.\n\nFor someone your age, targets like that are the single most common starting point for eating problems, and an app is the least qualified thing to set them. Your energy needs as a teenager are genuinely high and genuinely individual.\n\nIf there is a real health reason to change something, that is a conversation with a doctor who can see your history."},
- {k:['friend','worried about','someone i know'],
-  a:"The instinct is usually to say something about their eating or their body. Both tend to backfire — the first makes you someone to hide from, the second confirms bodies are being watched.\n\nWhat works better is talking about them as a person. That you have not seen them at lunch. That they seem tired. That you miss them.\n\nThere is a longer piece on this in Learn."},
- {k:['breakfast','skip','not hungry morning'],
-  a:"Skipping breakfast usually moves hunger rather than removing it, and it makes concentrating through a school morning harder.\n\nIf mornings genuinely make you feel sick, something drinkable often works better — there is a smoothie in Food built for exactly that."},
- {k:['protein','muscle','gym','workout','exercise','burn','sore'],
-  a:"Movement is good for mood, sleep, bones and concentration. It stops being good for you when it turns into something you owe — exercising to cancel out a meal is one of the earliest signs of disordered eating.\n\nA useful test: are you doing it for something you want to be able to do, or to undo something you ate? There is a whole piece on this in Learn."}
-];
-function localAnswer(q){
-  const s=q.toLowerCase().replace(/['\u2019]/g,'').replace(/\s+/g,' ');
-  let best=null,score=0;
-  for(const f of FALLBACK){
-    const hits=f.k.filter(k=>s.includes(k)).length;
-    if(hits>score){score=hits;best=f;}
-  }
-  if(best) return best.a;
-  return "I do not have a good answer for that one.\n\nLearn has the corrections to the things people repeat most, Food has things that are quick and actually filling, and Talk to someone at the top has real people.\n\nTry rephrasing — I know about carbs, fat, iron, periods, energy, feeds, movement, and worrying about a friend.";
-}
-async function sendChat(text){
-  if(!text.trim()) return;
-  chatLog.push({role:'me',text});
-  const s=text.toLowerCase().replace(/['\u2019]/g,'').replace(/\s+/g,' ');
-  if(RISKY.some(r=>s.includes(r))){
-    chatLog.push({role:'bot',text:CRISIS_REPLY}); renderChat(); return;
-  }
-  chatLog.push({role:'bot',text:'…'});
-  renderChat();
-  let reply;
-  try{
-    const res=await fetch("https://api.anthropic.com/v1/messages",{
-      method:"POST", headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        model:"claude-sonnet-4-6", max_tokens:1000,
-        system:"You answer questions for teenagers on Fuel4Life, a health education app about food, bodies, movement and mental health.\n\nHard rules:\n- Never give calorie targets, weight-loss advice, goal weights, BMI, portion sizes or numeric meal plans. If asked, explain plainly why not and point to a doctor.\n- Never suggest restriction, fasting, 'earning' food through exercise, or cutting out food groups.\n- If the person mentions self-harm, suicide, purging, or not eating, respond warmly, do not lecture, and point them to Embrace Lifeline Lebanon (1564) and a doctor or school counsellor. Never describe methods.\n- You are not a doctor. Say so when it matters, without hedging every sentence.\n\nStyle: warm, direct, no baby talk, no emoji. Short paragraphs, two to four of them. Simple words — this is read by 13 to 18 year olds. British spelling. Never call foods good or bad.",
-        messages:[{role:"user",content:text}]
-      })
-    });
-    const data=await res.json();
-    reply=(data.content||[]).map(b=>b.type==='text'?b.text:'').join('').trim();
-    if(!reply) throw new Error('empty');
-  }catch(e){ reply=localAnswer(text); }
-  chatLog[chatLog.length-1]={role:'bot',text:reply};
-  renderChat();
-}
-function viewAsk(){
-  return `
-  <section style="margin-bottom:14px">
-    <h1>Ask</h1>
-    <p class="lede">For the questions you would rather not say out loud. Nothing you type is saved.</p>
-  </section>
-  <section style="flex:1;display:flex;flex-direction:column;min-height:0">
-    <div class="chat">
-      <div class="log" id="chat-log"></div>
-      <div class="suggest">
-        <button onclick="sendChat('Do carbs make you gain weight?')">Do carbs make you gain weight?</button>
-        <button onclick="sendChat('Why am I tired all the time?')">Why am I tired all the time?</button>
-        <button onclick="sendChat('I am worried about a friend')">I'm worried about a friend</button>
-      </div>
-      <form class="composer" onsubmit="event.preventDefault();const i=document.getElementById('chat-in');sendChat(i.value);i.value='';">
-        <input id="chat-in" type="text" placeholder="Type your question" autocomplete="off" aria-label="Your question">
-        <button class="btn" type="submit">Send</button>
-      </form>
-    </div>
-    <div class="note" style="margin-top:14px">
-      <p>It will not give you calorie numbers or weight advice, on purpose. It is not a doctor and not a counsellor.</p>
-    </div>
-  </section>`;
-}
-function renderChat(){
-  const log=document.getElementById('chat-log');
-  if(!log) return;
-  log.innerHTML=chatLog.map(m=>`<div class="msg ${m.role==='me'?'me':'bot'}">${esc(m.text)}</div>`).join('');
-  log.scrollTop=log.scrollHeight;
-}
-
-/* =======================================================================
-   YOU — streak, what you have explored, check-in, theme
-   ======================================================================= */
 function pct(a,b){ return b?Math.round(a/b*100):0; }
 function viewYou(){
   const s=streak();
@@ -1998,6 +1701,8 @@ function viewYou(){
   </section>
 
   <section>
+    ${!isInstalled()?row('Add to home screen','Opens like a normal app, works offline',`installApp()`,thumb('grid',1)):''}
+    ${row('Screen lock', lockSet()?'PIN is on':'Off — anyone with your phone can read this', `go('lock')`, thumb('spark',0))}
     ${row('Look and feel', (THEMES.find(t=>t.id===Store.get('theme','fresh'))||THEMES[0]).name, `go('themes')`)}
     ${row('Saved', saved?saved+' thing'+(saved===1?'':'s'):'Nothing yet', `go('saved')`)}
     ${row('Stories','Anonymous, from other people',`go('voices')`)}
@@ -2053,6 +1758,30 @@ function saveCheckin(){
   Store.set('checkins',hist);
   checkAnswers={};
   go('you');
+}
+
+function viewLock(){
+  const on=!!lockSet();
+  return `
+  <button class="back" onclick="go('you')">‹ You</button>
+  <section>
+    <h1>Screen lock</h1>
+    <p class="lede">A PIN you enter when the app opens.</p>
+  </section>
+  <section>
+    ${on
+      ? `<p style="margin-bottom:14px">The lock is on.</p>
+         <div style="display:flex;gap:10px;flex-wrap:wrap">
+           <button class="btn" onclick="startSetPin()">Change PIN</button>
+           <button class="btn ghost" onclick="startOffPin()">Turn it off</button>
+         </div>`
+      : `<button class="btn" onclick="startSetPin()">Set a PIN</button>`}
+  </section>
+  <section>
+    <div class="note"><p><strong>What this does.</strong> It stops someone who picks up your phone from opening the app and reading your check-ins, saved things and stories.</p></div>
+    <div class="note" style="margin-top:10px"><p><strong>What it does not do.</strong> It is a screen lock, not encryption. What you have written is still stored in plain text on the phone, and anyone who knows how to look at browser storage could read it. Do not treat it as a safe.</p></div>
+    <div class="note" style="margin-top:10px"><p><strong>There is no reset.</strong> Nobody can recover a forgotten PIN, because there is no account and no server. Forgetting it means deleting everything the app has saved.</p></div>
+  </section>`;
 }
 
 function viewThemes(){
@@ -2210,9 +1939,10 @@ function render(animate){
     case 'learn':   html=viewLearn(); break;
     case 'article': html=viewArticle(route.arg); break;
     case 'daily':   html=viewDaily(); break;
-    case 'ask':     html=viewAsk(); break;
+    
     case 'you':     html=viewYou(); break;
     case 'themes':  html=viewThemes(); break;
+    case 'lock':    html=viewLock(); break;
     case 'checkin': html=viewCheckin(); break;
     case 'saved':   html=viewSaved(); break;
     case 'voices':  html=viewVoices(); break;
@@ -2223,8 +1953,195 @@ function render(animate){
   el.innerHTML=html;
   markTabs();
   if(route.view==='daily') mountCrossword();
-  if(route.view==='ask') renderChat();
+  
 }
+
+/* =======================================================================
+   SCREEN LOCK
+   A PIN that hides the app from someone who picks up the phone. It is not
+   encryption and the data underneath is still plain text on the device —
+   the UI says so plainly rather than implying protection it cannot give.
+   ======================================================================= */
+let pinBuf='', pinMode='enter', pinFirst='', pinMsg='';
+
+function lockSet(){ return Store.get('lock',null); }
+function canHash(){ return !!(window.crypto && crypto.subtle && window.isSecureContext); }
+
+async function hashPin(pin,salt){
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits(
+    {name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+function newSalt(){
+  const a=new Uint8Array(16);
+  (window.crypto||{getRandomValues:x=>x}).getRandomValues(a);
+  return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function showLock(mode){
+  pinMode=mode||'enter'; pinBuf=''; pinFirst=''; pinMsg='';
+  drawLock();
+}
+function drawLock(){
+  const titles={enter:'Enter your PIN', set:'Choose a PIN', confirm:'Enter it again', off:'Enter your PIN to turn the lock off'};
+  const subs={
+    enter:'', set:'Four to six digits. Write it down somewhere — there is no way to reset it.',
+    confirm:'', off:''
+  };
+  const dots=Array.from({length:Math.max(4,pinBuf.length)},(_,i)=>
+    `<i class="${i<pinBuf.length?'on':''}"></i>`).join('');
+  const keys=[1,2,3,4,5,6,7,8,9,'',0,'del'];
+  document.getElementById('lock').innerHTML=`
+   <div class="lock"><div class="inner">
+     <div style="text-align:center">${monkey(76,22)}</div>
+     <h1 style="text-align:center;margin-top:18px">${titles[pinMode]}</h1>
+     ${subs[pinMode]?`<p class="lede" style="text-align:center">${subs[pinMode]}</p>`:''}
+     <div class="pindots">${dots}</div>
+     <p class="pinmsg">${esc(pinMsg)}</p>
+     <div class="pad">
+       ${keys.map(k=>k===''?'<span></span>':
+         `<button onclick="pinKey('${k}')" aria-label="${k==='del'?'delete':k}">${k==='del'?'⌫':k}</button>`).join('')}
+     </div>
+     ${pinMode==='set'||pinMode==='confirm'
+       ? `<button class="btn" style="width:100%;margin-top:6px" onclick="submitSet()">Continue</button>
+          <button class="btn ghost" style="width:100%;margin-top:9px" onclick="cancelLock()">Cancel</button>`
+       : pinMode==='off'
+       ? `<button class="btn ghost" style="width:100%;margin-top:14px" onclick="cancelLock()">Cancel</button>`
+       : `<button class="btn ghost" style="width:100%;margin-top:14px" onclick="forgotPin()">I forgot my PIN</button>`}
+   </div></div>`;
+}
+function pinKey(k){
+  if(k==='del') pinBuf=pinBuf.slice(0,-1);
+  else if(pinBuf.length<6) pinBuf+=k;
+  pinMsg='';
+  drawLock();
+  if(pinBuf.length>=4) maybeSubmit();
+}
+async function maybeSubmit(){
+  if(pinMode==='set'||pinMode==='confirm') return;
+  const lock=lockSet();
+  if(!lock) return;
+  if(pinBuf.length<lock.len) return;
+  const h=await hashPin(pinBuf,lock.salt);
+  if(h===lock.hash){
+    if(pinMode==='off'){ Store.del('lock'); closeLock(); go('you'); return; }
+    closeLock();
+    bootAfterLock();
+  }else{
+    pinBuf=''; pinMsg='That is not it. Try again.'; drawLock();
+  }
+}
+async function submitSet(){
+  if(pinBuf.length<4){ pinMsg='At least four digits.'; drawLock(); return; }
+  if(pinMode==='set'){ pinFirst=pinBuf; pinBuf=''; pinMode='confirm'; pinMsg=''; drawLock(); return; }
+  if(pinMode==='confirm'){
+    if(pinBuf!==pinFirst){ pinBuf=''; pinMode='set'; pinMsg='Those did not match. Start again.'; drawLock(); return; }
+    const salt=newSalt();
+    const hash=await hashPin(pinBuf,salt);
+    Store.set('lock',{salt,hash,len:pinBuf.length});
+    closeLock(); go('you');
+  }
+}
+function cancelLock(){ closeLock(); render(); }
+function closeLock(){ document.getElementById('lock').innerHTML=''; pinBuf=''; pinFirst=''; }
+function forgotPin(){
+  if(!confirm('There is no way to recover a forgotten PIN. The only way back in is to delete everything this app has saved on this device. Do that now?')) return;
+  ['saved','voices','quiz','cw','profile','streak','read','cooked','moved','qbank','checkins','swap','cwdone','lock']
+    .forEach(k=>Store.del(k));
+  location.reload();
+}
+function startSetPin(){ if(!canHash()){ alert('A screen lock needs the app to be opened over https. It will work once it is on your GitHub Pages link.'); return; } showLock('set'); }
+function startOffPin(){ showLock('off'); }
+
+/* =======================================================================
+   STEP COUNTER
+   Counts a walk while the app is open and on screen. A browser cannot read
+   your phone's health data or count in the background, so this is a
+   per-walk counter, not a daily total. No target, no streak, no score.
+   ======================================================================= */
+const Ped={on:false,steps:0,t0:0,last:0,lp:0,prev:0,rising:false,timer:null,handler:null};
+
+function pedSupported(){ return typeof DeviceMotionEvent!=='undefined'; }
+async function pedStart(){
+  if(Ped.on) return;
+  if(!pedSupported()){ alert('This phone or browser does not give web pages access to the motion sensor.'); return; }
+  try{
+    if(typeof DeviceMotionEvent.requestPermission==='function'){
+      const r=await DeviceMotionEvent.requestPermission();
+      if(r!=='granted'){ alert('Motion access was turned down, so steps cannot be counted.'); return; }
+    }
+  }catch(e){
+    alert('Motion access needs the app opened over https. It will work on your live link.');
+    return;
+  }
+  Ped.on=true; Ped.steps=0; Ped.t0=Date.now(); Ped.last=0; Ped.lp=0; Ped.prev=0; Ped.rising=false;
+  Ped.handler=e=>{
+    const a=e.accelerationIncludingGravity;
+    if(!a||a.x==null) return;
+    const mag=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z);
+    Ped.lp=Ped.lp?Ped.lp*0.85+mag*0.15:mag;          // smooth out jitter
+    const d=mag-Ped.lp;
+    const now=Date.now();
+    if(d>1.15 && !Ped.rising){ Ped.rising=true; }
+    if(d<0.2 && Ped.rising){
+      Ped.rising=false;
+      if(now-Ped.last>260){ Ped.steps++; Ped.last=now; pedPaint(); }   // ignore impossible cadence
+    }
+  };
+  window.addEventListener('devicemotion',Ped.handler);
+  Ped.timer=setInterval(pedPaint,1000);
+  render();
+}
+function pedStop(){
+  if(Ped.handler) window.removeEventListener('devicemotion',Ped.handler);
+  clearInterval(Ped.timer);
+  Ped.on=false; Ped.handler=null; Ped.timer=null;
+  render();
+}
+function pedReset(){ Ped.steps=0; Ped.t0=Date.now(); pedPaint(); }
+function pedPaint(){
+  const s=document.getElementById('ped-steps'), t=document.getElementById('ped-time');
+  if(s) s.textContent=Ped.steps;
+  if(t){
+    const secs=Math.floor((Date.now()-Ped.t0)/1000);
+    t.textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+  }
+}
+function pedBlock(){
+  return `
+  <div class="card">
+    <p class="lbl">Step counter</p>
+    <div class="duo" style="margin-top:4px">
+      <div><div class="stat" style="border:0;box-shadow:none;padding:0">
+        <div class="big" id="ped-steps">${Ped.steps}</div><div class="cap">steps</div></div></div>
+      <div><div class="stat" style="border:0;box-shadow:none;padding:0">
+        <div class="big" id="ped-time">0:00</div><div class="cap">walking</div></div></div>
+    </div>
+    <div style="display:flex;gap:9px;margin-top:14px;flex-wrap:wrap">
+      ${Ped.on
+        ? `<button class="btn" onclick="pedStop()">Stop</button>
+           <button class="btn ghost" onclick="pedReset()">Reset</button>`
+        : `<button class="btn tint" onclick="pedStart()">Start counting</button>`}
+    </div>
+    <p style="margin:14px 0 0;font-size:calc(var(--fs) - 3px);color:var(--ink-45)">
+      Counts only while this screen is open — a browser cannot count in the background or read your phone's health app.
+      There is no daily target here on purpose, and this number is not saved or scored.
+    </p>
+  </div>`;
+}
+
+/* =======================================================================
+   INSTALL TO HOME SCREEN
+   ======================================================================= */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; render(); });
+function installApp(){
+  if(deferredInstall){ deferredInstall.prompt(); deferredInstall=null; return; }
+  alert("On iPhone: tap the Share button in Safari, then 'Add to Home Screen'.\n\nOn Android: tap the three dots in Chrome, then 'Install app' or 'Add to Home screen'.");
+}
+const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
 
 /* =======================================================================
    BOOT
@@ -2233,20 +2150,29 @@ applyTheme(Store.get('theme','fresh'));
 applySize(Store.get('size','normal'));
 buildTabs();
 drawLogo();
-(function boot(){
+
+function bootAfterLock(){
   const parts=location.hash.replace(/^#\//,'').split('/');
   if(parts[0]) route={view:parts[0],arg:parts[1]||null};
   if(!profile()){ render(); showOnboarding(); return; }
   touchStreak();
   render(true);
-})();
-/* a phone left open overnight should wake up on the new day */
+}
+if(lockSet() && canHash()){ document.getElementById('main').innerHTML=''; showLock('enter'); }
+else bootAfterLock();
+
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'){
     const s=streak();
-    if(s.last!==dayStr()){ touchStreak(); quizState=null; render(); }
+    if(s.last && s.last!==dayStr()){ touchStreak(); quizState=null; render(); }
   }
 });
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./pwabuilder-sw.js').catch(()=>{});
+  });
+}
 
 </script>
 </body>
