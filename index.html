@@ -18,8 +18,14 @@
 <link rel="manifest" href="./site.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314342B'/%3E%3Cellipse cx='14' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='50' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='14' cy='29' rx='4.2' ry='4.8' fill='%2314342B' opacity='.45'/%3E%3Cellipse cx='50' cy='29' rx='4.2' ry='4.8' fill='%2314342B' opacity='.45'/%3E%3Cellipse cx='32' cy='31' rx='18' ry='19.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='39.5' rx='12.5' ry='11.5' fill='%23ECF4D9'/%3E%3Cellipse cx='25.6' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='38.4' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='28.6' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cellipse cx='35.4' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cpath d='M26.5 41.5q5.5 4.6 11 0' stroke='%2314342B' stroke-width='2.1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314342B'/%3E%3Cellipse cx='14' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='50' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='14' cy='29' rx='4.2' ry='4.8' fill='%2314342B' opacity='.45'/%3E%3Cellipse cx='50' cy='29' rx='4.2' ry='4.8' fill='%2314342B' opacity='.45'/%3E%3Cellipse cx='32' cy='31' rx='18' ry='19.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='39.5' rx='12.5' ry='11.5' fill='%23ECF4D9'/%3E%3Cellipse cx='25.6' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='38.4' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='28.6' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cellipse cx='35.4' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cpath d='M26.5 41.5q5.5 4.6 11 0' stroke='%2314342B' stroke-width='2.1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314342B'/%3E%3Cellipse cx='14' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='50' cy='29' rx='8.5' ry='9.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='31' rx='18' ry='19.5' fill='%23A6E5C3'/%3E%3Cellipse cx='32' cy='39.5' rx='12.5' ry='11.5' fill='%23ECF4D9'/%3E%3Cellipse cx='25.6' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='38.4' cy='27.5' rx='2.7' ry='3.3' fill='%2314342B'/%3E%3Cellipse cx='28.6' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cellipse cx='35.4' cy='37' rx='1.5' ry='1.15' fill='%2314342B'/%3E%3Cpath d='M26.5 41.5q5.5 4.6 11 0' stroke='%2314342B' stroke-width='2.1' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
+/* ======================================================================
+   PALETTES
+   Each theme carries four panel tints (p1–p4) used to colour sections so
+   no two neighbouring blocks look the same, three illustration fills
+   (t1–t3), and one dark line colour the drawings are outlined in.
+   ====================================================================== */
 :root,
 :root[data-theme="fresh"]{
   --paper:#F5F3EC; --card:#FFFFFF; --edge:rgba(21,51,42,.11);
@@ -73,6 +79,7 @@
   --face:#B7D4EE; --muzzle:#E2EEF9; --mono-bg:#15273A;
   --tc:#EDF1F7;
 }
+/* Built for readability first: maximum contrast, solid borders, no tint washes */
 :root[data-theme="hc"]{
   --paper:#FFFFFF; --card:#FFFFFF; --edge:#000000;
   --ink:#000000; --ink-70:#2A2A2A; --ink-45:#444444;
@@ -103,6 +110,7 @@
 :root[data-theme="hc"] .pill[aria-pressed="true"],
 :root[data-theme="hc"] .tabs button[aria-current="page"]{outline:2px solid #000; outline-offset:-2px}
 
+/* text size — the reading-critical sizes all derive from --fs */
 :root{ --fs:17px; }
 :root[data-size="large"]{ --fs:19px; }
 :root[data-size="xl"]{ --fs:21.5px; }
@@ -130,6 +138,7 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 :focus-visible{outline:3px solid var(--ink); outline-offset:2px; border-radius:8px}
 ::selection{background:var(--accent); color:var(--on-accent)}
 
+/* ---------------- shell ---------------- */
 .app{
   width:100%; max-width:var(--app); background:var(--paper);
   height:100vh; height:100dvh; display:flex; flex-direction:column;
@@ -172,6 +181,7 @@ button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:
 .tabs button[aria-current="page"]{color:var(--ink)}
 .tabs button[aria-current="page"] .ic{transform:translateY(-2px) scale(1.08)}
 
+/* ---------------- pieces ---------------- */
 .card{background:var(--card); border:1px solid var(--edge); border-radius:var(--r); padding:16px; box-shadow:var(--shadow)}
 .row{display:flex; align-items:center; gap:13px; width:100%; text-align:left;
   background:var(--card); border:1px solid var(--edge); border-radius:16px;
@@ -338,6 +348,7 @@ label{display:block;font-weight:700;font-size:calc(var(--fs) - 3px);margin:0 0 6
 .dotrow i{height:4px;flex:1;border-radius:999px;background:var(--ink-12)}
 .dotrow i.on{background:var(--t1)}
 
+/* screen lock */
 .lock{position:fixed;inset:0;z-index:95;background:var(--paper);display:flex;justify-content:center}
 .lock .inner{width:100%;max-width:400px;display:flex;flex-direction:column;justify-content:center;
   padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));overflow-y:auto}
@@ -382,6 +393,9 @@ label{display:block;font-weight:700;font-size:calc(var(--fs) - 3px);margin:0 0 6
 
 <script>
 "use strict";
+/* =======================================================================
+   STORAGE
+   ======================================================================= */
 const Store={
   get(k,d){ try{const v=localStorage.getItem('f4l:'+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
   set(k,v){ try{localStorage.setItem('f4l:'+k,JSON.stringify(v));}catch(e){} },
@@ -389,6 +403,9 @@ const Store={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+/* =======================================================================
+   THEMES + TEXT SIZE
+   ======================================================================= */
 const THEMES=[
   {id:'fresh',  name:'Fresh',   sub:'Green and paper',      dots:['#A6E5C3','#F5C24E','#F4899C','#F5F3EC']},
   {id:'night',  name:'Night',   sub:'Dark, easy on the eyes',dots:['#7FE0C8','#F2C15C','#43334F','#0F1A2A']},
@@ -411,6 +428,9 @@ function applySize(id){
   Store.set('size',id);
 }
 
+/* =======================================================================
+   THE MONKEY
+   ======================================================================= */
 function monkey(size,round){
   return `<svg viewBox="0 0 64 64" aria-hidden="true"
     style="width:${size}px;height:${size}px;display:block;flex:none;border-radius:${round}px;background:var(--mono-bg)">
@@ -431,6 +451,11 @@ function monkey(size,round){
 }
 function drawLogo(){ const el=document.getElementById('logo'); if(el) el.innerHTML=monkey(32,10); }
 
+/* =======================================================================
+   ILLUSTRATIONS
+   Outlined line art rather than flat shapes — the dark stroke is what
+   makes them legible at thumbnail size and in every theme.
+   ======================================================================= */
 const R='#E9573F',G='#5DAA5A',L='#B9DC82',Y='#FFC93C',B='#E2A458',D='#9A5B32',W='#FFFDF6',C='#F3E1B0',P='#F28C7E';
 const c=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,e=(x,y,a,b,f)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"/>`,p=(d,f)=>`<path d="${d}" fill="${f}"/>`,l=(d,k,w=5)=>`<path d="${d}" fill="none" style="stroke:${k};stroke-width:${w}"/>`;
 const dots=(a,f,r=3)=>a.map(q=>c(q[0],q[1],r,f)).join('');
@@ -458,4 +483,1620 @@ const ART={
  riceMound:plate()+p('M46 80q8-56 54-56t54 56q-54 18-108 0z',C)+dots(speck,D)+l('M68 44q14-12 28 0M100 34q14-8 26 8M84 58q14-10 30 0',D,6),
  greens:plate()+l('M50 56l64-14M56 68l70-12M50 80l66-10M70 90l64-14',G,9)+tom(140,70)+c(96,62,9,R),
  chicken:p('M20 24h160v90H20z',W)+drum(46,48)+drum(102,40)+[[42,96],[92,100],[158,90],[160,44]].map(q=>e(q[0],q[1],13,10,Y)).join(''),
- pasta:plate()+l('M55 62q20-2
+ pasta:plate()+l('M55 62q20-24 40 0t46-4M54 72q22 22 46 0t44 2M70 52q30-14 56 6M68 82q30 12 60-4',Y,6)+dots([[84,66],[118,62],[104,80]],R,9)+leaf(92,50),
+ fish:plate()+p('M42 66q44-44 92 0q-48 44-92 0z','#9DC3D6')+p('M130 66l34-24v48z','#9DC3D6')+c(64,58,4,'#222')+l('M82 46q14 20 0 40','#4C7D94',3)+lemon(104,104),
+ manakish:c(100,62,54,B)+c(100,62,43,'#7C8A3A')+dots(speck.concat([[100,40],[96,86],[60,66]]),C,2.5)+l('M100 8v108','#FFF3D0',2),
+ tabbouleh:bowl('#3F8F46')+dots(speck.map(q=>[q[0],q[1]-9]),L,4)+dots([[60,52],[92,46],[108,62],[142,52],[80,62]],R,5)+lemon(140,110),
+ hummus:plate()+e(100,66,58,29,C)+l('M70 66q4-20 34-18t24 18q-6 14-28 10t-12-12',B,4)+e(100,62,15,7,'#C9A227')+chick([[94,62],[108,60]])+dots([[66,56],[136,74],[122,48]],R),
+ fasolia:bowl('#D9482F')+[[60,52],[84,46],[108,56],[134,50],[92,64],[122,66]].map(q=>e(q[0],q[1],11,7,W)).join('')+leaf(70,62),
+ kafta:plate()+l('M42 48l100 40M62 38l100 40','#C9C9C9',3)+l('M58 55l68 27M78 45l68 27',D,17)+tom(56,84)+leaf(132,44),
+ taouk:plate()+l('M34 40l120 56','#B98A55',4)+[[54,49],[78,60],[102,71],[126,83]].map((q,i)=>`<rect x="${q[0]-12}" y="${q[1]-12}" width="24" height="24" rx="6" fill="${i%2?'#F0A63E':'#E98A2E'}"/>`).join('')+c(148,52,14,W)+lemon(40,98),
+ fatteh:bowl(W)+p('M50 52l18-20 8 24zM118 46l26-14-4 28z',B)+chick([[88,50],[106,58],[76,60],[128,62]])+dots([[96,44],[116,50],[66,54],[140,54]],R),
+ pudding:p('M56 46h88l-10 56q-2 10-12 10H78q-10 0-12-10z','#BFE3EE')+e(100,46,44,12,W)+dots([[84,46],[98,42],[112,48],[100,50]],G)+c(122,44,6,P),
+ book:p('M42 30h44a14 14 0 0 1 14 14v56a14 14 0 0 0-14-12H42z',G)+p('M158 30h-44a14 14 0 0 0-14 14v56a14 14 0 0 1 14-12h44z',Y),
+ spark:p('M100 22l14 34 34 14-34 14-14 34-14-34-34-14 34-14z',Y),
+ grid:p('M34 24h64v40H34zM102 70h64v38h-64z',G)+p('M104 24h62v40h-62z',Y)+p('M34 70h62v38H34z',P)};
+/* panel tints rotate so neighbouring blocks never share a colour */
+const panel=i=>`var(--p${(i%4)+1})`;
+
+function dish(k,cls,i){
+  return `<svg class="${cls||'dish'}" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid meet"
+    aria-hidden="true" style="background:${panel(i||0)}">
+    <g stroke="var(--line)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+      ${ART[k]||ART.beans}
+    </g></svg>`;
+}
+const thumb=(k,i)=>dish(k,'thumb',i);
+
+/* =======================================================================
+   THINGS PEOPLE AVOID
+   ======================================================================= */
+const AVOID=[
+  {id:'dairy',  label:'Dairy'},
+  {id:'gluten', label:'Gluten or wheat'},
+  {id:'nuts',   label:'Nuts'},
+  {id:'sesame', label:'Sesame'},
+  {id:'egg',    label:'Eggs'},
+  {id:'fish',   label:'Fish'},
+  {id:'meat',   label:'Meat'}
+];
+/* =======================================================================
+   RECIPES — meal: breakfast | lunch | dinner ; has: what it contains
+   ======================================================================= */
+const RECIPES=[
+/* ---------- BREAKFAST ---------- */
+ {id:'labneh', meal:'breakfast', art:'toast', title:"Za'atar labneh toast", time:"5 min",
+  has:['dairy','gluten','sesame'],
+  blurb:"Four minutes, and it holds you until lunch.",
+  ing:["2 slices of good bread","4 tbsp labneh","1 tbsp za'atar","Olive oil","Cucumber, sliced","Tomato, sliced","Salt"],
+  steps:["Toast the bread until it is properly crisp. Soggy bread makes this sad.",
+         "Spread the labneh thickly. Do not be shy — it is what holds the whole thing together.",
+         "Scatter the za'atar over and pour a spoon of olive oil on top.",
+         "Lay on the cucumber and tomato, and salt them directly.",
+         "Eat standing up, on the way out the door."],
+  why:"Labneh brings protein and fat, the bread brings carbs, the oil helps you absorb the vitamins in the vegetables. It stays with you because it has all three."},
+
+ {id:'oats', meal:'breakfast', art:'jar', title:"Overnight oats you make half-asleep", time:"3 min + overnight",
+  has:['dairy','gluten','sesame'],
+  blurb:"Made the night before, eaten cold from the fridge.",
+  ing:["½ cup rolled oats","½ cup milk or yoghurt","1 tbsp tahini","1 tsp honey","Pinch of salt","Fruit — banana, date, berries, whatever exists"],
+  steps:["Put the oats, milk, tahini, honey and salt in a jar.",
+         "Stir it properly. Tahini sinks and sulks at the bottom otherwise.",
+         "Lid on, fridge, overnight.",
+         "In the morning add fruit and eat it straight from the jar."],
+  why:"The oats soften without cooking. The salt is not optional — it is what stops this tasting like wet cardboard."},
+
+ {id:'smoothie', meal:'breakfast', art:'glass', title:"The smoothie that is actually a meal", time:"3 min",
+  has:['dairy','nuts','gluten'],
+  blurb:"For mornings when you cannot face chewing.",
+  ing:["1 banana, ideally frozen","1 cup milk","2 tbsp peanut butter","2 tbsp oats","1 date or 1 tsp honey","Pinch of salt"],
+  steps:["Everything in the blender.",
+         "Blend until there is no oat texture left — about a minute longer than you think.",
+         "Drink it from the jug if you are running late. Nobody is watching."],
+  why:"Most smoothies are fruit and water, which is why you are hungry forty minutes later. The oats, nut butter and milk are what turn this into breakfast."},
+
+ {id:'foul', meal:'breakfast', art:'beans', title:"Foul with lemon and oil", time:"10 min",
+  has:[],
+  blurb:"The breakfast half of Beirut is already eating.",
+  ing:["1 tin of fava beans (foul), with their liquid","2 cloves garlic, crushed","Juice of 1 lemon","Plenty of olive oil","Cumin","Salt","Parsley, tomato, radish to serve"],
+  steps:["Warm the beans in a small pot in their own liquid.",
+         "Crush some of them against the side of the pot with a fork. You want it half-mashed, not smooth.",
+         "Off the heat, stir in the garlic, lemon, cumin and salt.",
+         "Pour a genuinely rude amount of olive oil over the top.",
+         "Pile on chopped parsley and tomato, and eat with whatever is around."],
+  why:"Beans give you protein, fibre and slow carbs in one go, and the lemon helps you absorb their iron. It is also one of the cheapest hot meals there is."},
+
+ {id:'eggtom', meal:'breakfast', art:'panEggs', title:"Eggs cooked in tomato", time:"12 min",
+  has:['egg'],
+  blurb:"One pan, and the sauce does the work.",
+  ing:["3 tomatoes, chopped (or 1 small tin)","2 eggs","1 onion, sliced","2 cloves garlic","Olive oil","1 tsp paprika","Salt and pepper"],
+  steps:["Soften the onion in oil for a few minutes, then add the garlic for thirty seconds.",
+         "Add the tomatoes, paprika and salt. Cook until it stops being watery, about 6 minutes.",
+         "Make two dips in the sauce and crack an egg into each.",
+         "Cover the pan and leave it for 3–4 minutes, until the whites set and the yolks still move.",
+         "Black pepper over the top. Eat straight from the pan."],
+  why:"Eggs are one of the most complete proteins there is, and cooking the tomatoes in oil makes their lycopene easier for you to absorb than eating them raw."},
+
+/* ---------- LUNCH ---------- */
+ {id:'batch', meal:'lunch', art:'tray', title:"One pot of chickpeas, four days of lunches", time:"30 min",
+  has:[],
+  blurb:"Cook once on Sunday, then it is just assembly.",
+  ing:["2 tins of chickpeas, drained","Olive oil","2 tsp cumin","1 tsp paprika","Salt","Lemons","Parsley","Whatever grain you have — rice or quinoa"],
+  steps:["Heat the oven to 200°C. Dry the chickpeas on a towel — wet ones steam instead of crisping.",
+         "Toss with oil, cumin, paprika and salt. Roast 25 minutes, shaking the tray once.",
+         "Cook a big pot of your grain at the same time.",
+         "Store them in separate containers. Separate is the whole trick — mixed together they go soggy by Tuesday.",
+         "Each morning: grain, chickpeas, whatever vegetable is around, a lot of lemon and parsley, olive oil."],
+  why:"Four different lunches from one session, and the flavour comes from acid and herbs rather than anything you have to buy specially."},
+
+ {id:'fattoush', meal:'lunch', art:'salad', title:"Fattoush without measuring anything", time:"15 min",
+  has:['gluten'],
+  blurb:"The salad that improves whatever else is on the table.",
+  ing:["Stale flatbread","Cucumber, tomato, radish, spring onion","A big handful of parsley and mint","Sumac","Lemon","Olive oil","Salt","Pomegranate molasses, if you have it"],
+  steps:["Tear the bread and toast or fry it until it snaps.",
+         "Chop everything roughly. Fattoush is not a precise salad.",
+         "Dress with lemon, olive oil, salt, a lot of sumac, and pomegranate molasses if it is in the cupboard.",
+         "Add the bread at the very last second, at the table. Bread in early is bread ruined."],
+  why:"Sumac and lemon are both sharp sources of vitamin C, which increases how much iron you absorb from everything else in the meal."},
+
+ {id:'adas', meal:'lunch', art:'pot', title:"Lentil soup that takes one pot", time:"35 min",
+  has:[],
+  blurb:"Costs nothing, freezes well, fixes a cold day.",
+  ing:["1 cup red lentils","1 onion, chopped","1 carrot, chopped","2 cloves garlic","1 tsp cumin","½ tsp turmeric","Olive oil","Salt","Lemon, to serve"],
+  steps:["Soften the onion and carrot in oil for 5 minutes. Add the garlic, cumin and turmeric for a minute.",
+         "Add the lentils and about 4 cups of water. Bring to a boil.",
+         "Simmer 25 minutes, until the lentils have completely given up and gone creamy.",
+         "Salt it properly — lentils need more than you expect.",
+         "Squeeze a lot of lemon in at the table, not in the pot."],
+  why:"Red lentils bring protein and iron, and the lemon at the end is not just for taste — vitamin C is what makes that iron actually absorbable."},
+
+ {id:'tuna', meal:'lunch', art:'tunaBowl', title:"Tuna and white bean bowl", time:"8 min",
+  has:['fish'],
+  blurb:"No cooking, and it does not need a fridge to be assembled.",
+  ing:["1 tin of tuna in oil","1 tin of white beans, drained","½ red onion, sliced thin","Parsley","Lemon","Olive oil","Salt and black pepper"],
+  steps:["Rinse the onion under cold water for ten seconds. It takes the sharp edge off.",
+         "Tip the beans and the tuna into a bowl, oil and all.",
+         "Add the onion, a lot of parsley, lemon, oil, salt and pepper.",
+         "Mash a few beans with the back of the fork so it holds together."],
+  why:"Tuna brings protein and omega-3, the beans bring fibre and slow carbs. It keeps you going far longer than a sandwich of the same size."},
+
+ {id:'halloumi', meal:'lunch', art:'wrap', title:"Halloumi and tomato sandwich", time:"10 min",
+  has:['dairy','gluten','sesame'],
+  blurb:"Ten minutes and it is better than anything you would buy.",
+  ing:["Flatbread or a roll","Halloumi, sliced","1 tomato","Cucumber","Mint leaves","Olive oil","Za'atar or dried oregano","Lemon"],
+  steps:["Dry-fry the halloumi in a hot pan, no oil, until it is properly brown on both sides.",
+         "While it cooks, slice the tomato and cucumber and warm the bread.",
+         "Squeeze lemon over the halloumi the second it comes off the heat. This is the important bit.",
+         "Build it: bread, halloumi, tomato, cucumber, mint, oil, za'atar. Roll it tight."],
+  why:"Halloumi is high in protein and calcium, and the bread and vegetables round it out. Cook it hard — pale halloumi is squeaky and sad."},
+
+/* ---------- DINNER ---------- */
+ {id:'mujadara', meal:'dinner', art:'riceMound', title:"Mujadara, the way it actually gets made", time:"45 min",
+  has:[],
+  blurb:"Costs almost nothing, feeds four, better the next day.",
+  ing:["1 cup brown lentils","1 cup rice","3 onions, sliced thin","Olive oil","1 tsp cumin","Salt and black pepper","Lemon, to serve"],
+  steps:["Simmer the lentils about 20 minutes until tender but not collapsing. Drain, keep the water.",
+         "Fry the onions slowly in plenty of oil until deep brown. This takes 20 minutes and it is the entire flavour of the dish.",
+         "Set aside half the onions. Add the rice, lentils, cumin and salt to the pan.",
+         "Pour in 2 cups of the lentil water, boil, then cover and cook on the lowest heat for 15 minutes.",
+         "Rest 10 minutes off the heat, pile the onions on top, and squeeze lemon hard over it."],
+  why:"Lentils and rice together give you a complete set of amino acids, which is why this pairing shows up all over the world. The lemon helps you absorb the iron."},
+
+ {id:'loubieh', meal:'dinner', art:'greens', title:"Green beans in tomato, with rice", time:"40 min",
+  has:[],
+  blurb:"Slow-cooked until the beans go soft and sweet.",
+  ing:["500g green beans, topped and tailed","3 tomatoes, chopped (or 1 tin)","1 onion, sliced","3 cloves garlic","Olive oil","Salt and pepper","Rice, to serve"],
+  steps:["Soften the onion in a generous amount of oil, then add the garlic.",
+         "Add the beans and turn them in the oil for a few minutes.",
+         "Add the tomatoes, a splash of water, and salt. Cover.",
+         "Cook on low for 30 minutes. Do not try to keep them crunchy — this dish wants them soft.",
+         "Serve over rice with a lot of black pepper."],
+  why:"Cooking tomatoes in oil makes their lycopene far easier to absorb, and the beans bring fibre and folate. Rice alongside makes it a full meal rather than a side."},
+
+ {id:'traybake', meal:'dinner', art:'chicken', title:"Chicken and potato traybake", time:"50 min",
+  has:['meat'],
+  blurb:"One tray, no watching it, and the oven does everything.",
+  ing:["4 chicken thighs","4 potatoes, cut into chunks","1 lemon","Olive oil","2 tsp sumac or paprika","Garlic","Salt and pepper","Parsley"],
+  steps:["Heat the oven to 200°C.",
+         "Toss the potatoes with oil, salt and half the spice. Spread them on the tray.",
+         "Sit the chicken on top, skin up. Rub it with oil, the rest of the spice, salt and pepper.",
+         "Squeeze half the lemon over, and throw the squeezed half in the tray.",
+         "Roast 45 minutes without touching it. Parsley and the rest of the lemon at the end."],
+  why:"Chicken thighs bring protein and iron, and the potatoes underneath soak up everything that comes off them. Thighs stay juicy in a way breast does not."},
+
+ {id:'pasta', meal:'dinner', art:'pasta', title:"Pasta with tomato and butter beans", time:"20 min",
+  has:['gluten'],
+  blurb:"Cheap, fast, and more filling than plain pasta.",
+  ing:["Pasta for two","1 tin of chopped tomatoes","1 tin of butter beans, drained","3 cloves garlic","Olive oil","Chilli flakes","Salt","Basil or parsley"],
+  steps:["Start the pasta in well-salted water.",
+         "Warm the garlic gently in a lot of olive oil. Do not let it brown.",
+         "Add the tomatoes, chilli and salt. Simmer while the pasta cooks.",
+         "Add the beans for the last 3 minutes so they warm through and soak up the sauce.",
+         "Drain the pasta but keep a cup of the water. Toss everything together, loosening with that water until it clings."],
+  why:"Beans turn a bowl of pasta into a meal with protein and fibre in it, which is the difference between being full for an hour and being full for four."},
+
+ {id:'samke', meal:'dinner', art:'fish', title:"Fish with lemon, garlic and potatoes", time:"35 min",
+  has:['fish'],
+  blurb:"Looks like effort. Is not.",
+  ing:["2 white fish fillets","3 potatoes, sliced thin","1 lemon","4 cloves garlic, crushed","Olive oil","Cumin","Coriander or parsley","Salt and pepper"],
+  steps:["Heat the oven to 200°C. Toss the potato slices with oil, salt and cumin, spread on a tray.",
+         "Roast the potatoes alone for 20 minutes to get a head start.",
+         "Mix the garlic, lemon juice, oil, salt and pepper into a rough sauce.",
+         "Lay the fish on the potatoes, spoon the sauce over, and roast 12–14 more minutes.",
+         "It is done when it flakes with light pressure. Herbs over the top."],
+  why:"White fish is lean protein and the oil and potatoes bring the fat and carbohydrate with it. Cooking it on the potatoes means nothing that comes off it is wasted."},
+ {id:'manakish',meal:'breakfast',art:'manakish',title:"Manakish za'atar",time:'15 min',has:['gluten','sesame'],blurb:'A Lebanese home favourite.',ing:['Flatbread or dough', "3 tbsp za'atar", '4 tbsp olive oil'],steps:["Mix the za'atar and oil.", 'Spread over the bread.', 'Bake at 220°C for 6–8 minutes.'],why:'Familiar, filling and easy to share.'},
+ {id:'fatteh',meal:'breakfast',art:'fatteh',title:'Fatteh hummus',time:'20 min',has:['gluten','dairy','sesame'],blurb:'A Lebanese home favourite.',ing:['1 tin chickpeas', 'Toasted bread', 'Yoghurt', 'Tahini', 'Garlic, lemon, salt'],steps:['Warm the chickpeas.', 'Mix yoghurt, tahini, garlic, lemon and salt.', 'Layer bread, chickpeas, then sauce.'],why:'Familiar, filling and easy to share.'},
+ {id:'tabbouleh',meal:'lunch',art:'tabbouleh',title:'Tabbouleh',time:'25 min',has:['gluten'],blurb:'A Lebanese home favourite.',ing:['2 bunches parsley', 'Mint', 'Tomatoes', 'Spring onion', 'Fine bulgur', 'Lemon, olive oil, salt'],steps:['Soak the bulgur in the lemon juice.', 'Chop everything finely.', 'Toss with oil and salt.'],why:'Familiar, filling and easy to share.'},
+ {id:'fasolia',meal:'lunch',art:'fasolia',title:'Fasolia (white bean stew)',time:'30 min',has:[],blurb:'A Lebanese home favourite.',ing:['2 tins white beans', '1 tin tomatoes', 'Onion, garlic', 'Olive oil, coriander, salt'],steps:['Soften the onion and garlic.', 'Add tomatoes and beans.', 'Simmer 20 minutes, finish with coriander.'],why:'Familiar, filling and easy to share.'},
+ {id:'kafta',meal:'dinner',art:'kafta',title:'Kafta and tomato tray',time:'40 min',has:['meat'],blurb:'A Lebanese home favourite.',ing:['500g minced beef or lamb', 'Parsley and onion', 'Tomatoes', 'Potatoes', 'Salt, seven spice, oil'],steps:['Roast sliced potatoes 15 minutes at 200°C.', 'Mix meat, parsley, onion and spice; shape fingers.', 'Add with the tomatoes and roast until cooked right through, about 20 minutes.'],why:'Familiar, filling and easy to share.'},
+ {id:'taouk',meal:'dinner',art:'taouk',title:'Shish taouk',time:'35 min + marinade',has:['meat','dairy'],blurb:'A Lebanese home favourite.',ing:['Chicken breast cubes', 'Yoghurt', 'Garlic, lemon', 'Paprika, salt, oil'],steps:['Marinate the chicken in the fridge for an hour.', 'Thread onto skewers.', 'Grill, turning, until no pink remains.'],why:'Familiar, filling and easy to share.'},
+ {id:'hummus',meal:'snack',art:'hummus',title:'Hummus from a tin',time:'10 min',has:['sesame'],blurb:'A Lebanese home favourite.',ing:['1 tin chickpeas', '3 tbsp tahini', 'Lemon, garlic, salt', 'Cold water, olive oil'],steps:['Blend the chickpeas, tahini, lemon, garlic and salt.', 'Add cold water until smooth.', 'Top with olive oil.'],why:'Familiar, filling and easy to share.'},
+ {id:'rizhaleeb',meal:'snack',art:'pudding',title:'Riz bi haleeb',time:'40 min + chilling',has:['dairy'],blurb:'A Lebanese home favourite.',ing:['Half a cup short rice', '1 litre milk', 'Sugar', 'Orange blossom water'],steps:['Simmer the rice in a little water until soft.', 'Add milk and sugar; stir until thick.', 'Add orange blossom water and chill.'],why:'Familiar, filling and easy to share.'}
+];
+
+const MEALS=[
+  {id:'snack',label:'Snacks',when:'Any time'},
+  {id:'breakfast', label:'Breakfast', when:'Morning'},
+  {id:'lunch',     label:'Lunch',     when:'Midday'},
+  {id:'dinner',    label:'Dinner',    when:'Evening'}
+];
+
+/* =======================================================================
+   MOVE — sorted by how much time and how you feel, never by body data
+   ======================================================================= */
+const MOODS=[
+  {id:'low',      label:'Low energy'},
+  {id:'restless', label:'Restless or stressed'},
+  {id:'strong',   label:'Want to feel strong'},
+  {id:'outside',  label:'Want to be outside'}
+];
+const MOVES=[
+ {id:'walk', title:"A walk with something in your ears", mins:20, mood:['low','restless','outside'],
+  blurb:"The most underrated thing on this list.",
+  steps:["Pick a podcast or an album you actually want to finish.",
+         "Walk somewhere with a turning point, so coming back is not a decision.",
+         "Phone in your pocket, not your hand."],
+  note:"Walking is the movement with the best evidence behind it for mood, and the lowest chance of you quietly dreading it."},
+
+ {id:'stretch', title:"Ten minutes of floor stretching", mins:10, mood:['low','restless'],
+  blurb:"For days when getting up feels like a lot.",
+  steps:["Sit and reach for your feet. Do not bounce, just breathe out and sink.",
+         "Lie down, pull one knee across your body, hold it, swap.",
+         "Kneel and push your hips back to your heels, arms stretched forward. Stay a full minute.",
+         "Lie flat, eyes shut, for two more minutes."],
+  note:"This counts. Movement does not have to be hard to do something for you."},
+
+ {id:'stairs', title:"Stairs, five times up", mins:10, mood:['restless','strong'],
+  blurb:"No equipment, no going outside, no getting changed.",
+  steps:["Walk up a flight at a normal pace, walk down slowly.",
+         "Repeat five times. Down is the recovery, so do not rush it.",
+         "Stop while you could still hold a conversation."],
+  note:"Good for legs and for the kind of restless energy that makes it hard to sit and study."},
+
+ {id:'body', title:"Bodyweight circuit", mins:25, mood:['strong'],
+  blurb:"Three rounds. Nothing needed but floor.",
+  steps:["10 squats — sit back like there is a chair behind you.",
+         "8 press-ups, on your knees if that is where you are. Knees is not a lesser version.",
+         "20 seconds holding a plank, hips level.",
+         "12 glute bridges — lie down, feet flat, push your hips up.",
+         "Rest a minute. Do the whole thing three times."],
+  note:"Add one rep a week rather than pushing to failure. Strength comes from turning up repeatedly, not from any single session."},
+
+ {id:'dance', title:"Four songs, door shut", mins:15, mood:['restless','low'],
+  blurb:"Slightly embarrassing. Works anyway.",
+  steps:["Queue four songs you like — the loud ones.",
+         "Shut the door.",
+         "That is the whole instruction."],
+  note:"Anything that raises your heart rate and your mood at the same time is doing two jobs at once."},
+
+ {id:'core', title:"Core without a single sit-up", mins:15, mood:['strong'],
+  blurb:"Sit-ups mostly train your hip flexors and annoy your neck.",
+  steps:["Dead bug: on your back, opposite arm and leg reach out slowly. 8 each side.",
+         "Side plank on your knees, 20 seconds each side.",
+         "Bird dog: on all fours, opposite arm and leg out, hold 3 seconds. 8 each side.",
+         "Two rounds."],
+  note:"Core work is about being able to carry, lift and sit upright for a long day. That is the point of it."},
+
+ {id:'bike', title:"Get somewhere on a bike", mins:30, mood:['outside','strong'],
+  blurb:"Movement that has a destination attached.",
+  steps:["Pick somewhere you were going anyway.",
+         "Take the longer way back if you have the time.",
+         "Helmet, lights if it is getting dark."],
+  note:"Transport that happens to be exercise is the easiest kind to keep doing, because you were going there regardless."},
+
+ {id:'swim', title:"Swim, no laps counted", mins:30, mood:['outside','low','strong'],
+  blurb:"Easy on everything, and hard to do half-heartedly.",
+  steps:["Swim until you want to stop, then float for a bit.",
+         "Change stroke whenever you get bored.",
+         "Do not count anything."],
+  note:"Water takes the load off your joints, which is why swimming is one of the few things that feels good on a tired body."},
+
+ {id:'yoga', title:"A slow flow before bed", mins:20, mood:['low','restless'],
+  blurb:"For a head that will not switch off.",
+  steps:["Stand, roll down slowly to hang. Breathe there.",
+         "Step back into a long lunge, hold, swap sides.",
+         "Down dog, pedal your feet out.",
+         "Finish lying down with your legs up the wall for five minutes."],
+  note:"Legs up the wall is the one people skip and the one that actually helps you sleep."},
+
+ {id:'ball', title:"Play something with other people", mins:45, mood:['outside','strong','restless'],
+  blurb:"Football, basketball, padel, anything with a score.",
+  steps:["Message the group chat first, not last.",
+         "Turn up even if you are not the best one there.",
+         "Play until someone calls it."],
+  note:"Team sport is the only item on this list that also handles the part of your health that friends handle."}
+];
+
+/* =======================================================================
+   MONTHLY CHECK-IN — energy, sleep, mood, food and movement.
+   Deliberately no weight, measurements or calorie questions: tracking those
+   is a known driver of disordered eating in this age group.
+   ======================================================================= */
+const CHECKIN=[
+ {id:'energy', q:"How has your energy been this month?",
+  a:["Flat most days","Up and down","Mostly fine","Good"]},
+ {id:'sleep', q:"And sleep?",
+  a:["Bad","Patchy","Okay","Good"]},
+ {id:'mood', q:"How have you felt in yourself?",
+  a:["Low a lot","Mixed","Mostly okay","Good"]},
+ {id:'food', q:"How has eating felt?",
+  a:["Stressful","Complicated","Mostly easy","Easy"]},
+ {id:'move', q:"How has moving your body felt?",
+  a:["Like a chore","I have not much","Alright","Something I wanted to do"]}
+];
+const CHECK_TRENDS={energy:'Energy',sleep:'Sleep',mood:'Mood',food:'Eating',move:'Movement'};
+/* =======================================================================
+   READING
+   ======================================================================= */
+const MYTHS=[
+ {claim:"Carbs make you gain weight.",
+  fix:"No single food makes you gain weight on its own. Carbs are your body's main fuel and your brain runs almost entirely on them — cutting them is a common reason people feel foggy and irritable at school."},
+ {claim:"Eating after 8pm makes you gain weight.",
+  fix:"Your body has no clock that turns food into fat at a certain hour. If you are hungry at night, that usually means the day was too light."},
+ {claim:"Detox teas clean out your system.",
+  fix:"Your liver and kidneys already do that, all day, for free. Most detox teas are laxatives — they move water through your gut and nothing else."},
+ {claim:"You have to earn your food with exercise.",
+  fix:"Food is not a debt and movement is not a punishment. This way of thinking is one of the earliest signs of disordered eating, partly because it sounds so responsible."},
+ {claim:"Fat makes you fat.",
+  fix:"Fat builds the wall around every cell you have and is a raw material for the hormones that run your cycle. Eating very little of it as a teenager can stop periods completely."},
+ {claim:"Skipping breakfast is an easy way to cut back.",
+  fix:"It mostly moves hunger rather than removing it, and it makes concentrating through a school morning harder. Most people who skip end up eating more later anyway."},
+ {claim:"Eating disorders only affect very thin people.",
+  fix:"They affect people of every body size, and most people who have one are not underweight. You cannot tell by looking at someone."},
+ {claim:"Gaining weight before your period means you got fat.",
+  fix:"Holding water in the second half of your cycle is normal, hormonal and temporary. It leaves on its own."},
+ {claim:"Clean eating is always healthy.",
+  fix:"Wanting to eat well is fine. Strict rules about which foods are pure or dirty are something else, and when those rules start shrinking your life, that pattern has a name — orthorexia — and it is treatable."},
+ {claim:"You need a supplement for that.",
+  fix:"Most supplements aimed at teenagers fix a problem you do not have. The exceptions worth actually testing for are iron and vitamin D, and a blood test tells you that in a way an advert cannot."},
+ {claim:"Sore muscles mean the workout worked.",
+  fix:"Soreness mostly tells you that you did something unfamiliar, not that it was effective. Plenty of the training that changes things the most leaves you barely aching."},
+ {claim:"Bread makes you bloated, so cut it out.",
+  fix:"Bloating has many causes and bread is rarely the main one. Cutting out a whole food group on a guess usually costs you more than it fixes — if it keeps happening, that is a doctor question."}
+];
+
+const ARTICLES=[
+ {id:'teens', title:"Your body needs more in your teens, not less", read:"3 min", art:'bowl',
+  blurb:"The diet advice you see was written for adults who have finished growing.",
+  short:["Your teens are the biggest growth period since you were a baby.",
+         "Almost all diet advice online is aimed at adults in their thirties and forties.",
+         "Tired all the time? Ask a doctor for a blood test, not a diet change."],
+  body:[
+   {p:"Between about 11 and 18 your body builds most of the bone you will ever have, gains most of your adult height, and rewires large parts of your brain. That work is expensive. You often need more food in these years than at any later point in your life."},
+   {h:"The advice was not written for you"},
+   {p:"Nearly all popular diet content is aimed at adults whose bodies have finished building. Using it on a body that is still growing is not a milder version of the same thing — it is a different situation with different consequences."},
+   {p:"Eating too little in these years can delay puberty, stop periods, and lower the bone strength you carry for the rest of your life. Around 90% of your adult bone is laid down by about age 18, and it is very hard to make up later."},
+   {q:"Your body is not misbehaving by needing more. It is doing the biggest job it will ever do."},
+   {h:"Iron, once your periods start"},
+   {p:"Iron deficiency is one of the most common nutrition problems in teenage girls worldwide. It looks like exhaustion, being out of breath on stairs, cold hands and poor concentration — all easy to blame on stress or a late night."},
+   {p:"Iron from plants absorbs much better alongside vitamin C. Lentils with lemon, hummus with tomato, spinach with a squeeze of lemon. Ordinary combinations that happen to work."},
+   {p:"If you are tired in a way sleep does not fix, that is worth a blood test rather than a diet change. Ask about ferritin, not just haemoglobin — ferritin drops first, so it catches the problem earlier."}]},
+
+ {id:'restrict', title:"What eating too little does to your brain", read:"3 min", art:'jar',
+  blurb:"The most famous study on this was not about eating disorders at all.",
+  short:["In 1944, 36 healthy men ate about half their usual food for six months.",
+         "They became obsessed with food, irritable and unable to concentrate.",
+         "The restriction caused it. It was not a personality problem."],
+  body:[
+   {p:"In 1944, researchers in Minnesota recruited 36 healthy young men to be underfed for six months, so scientists could learn how to safely feed people again after the war. They ate roughly half of what they had been eating — not extreme by the standards of modern dieting."},
+   {h:"What happened to their minds"},
+   {p:"The physical results were expected. The psychological ones were not, and they are why the study is still quoted constantly."},
+   {p:"The men became obsessed with food. They read cookbooks for hours and collected recipes they had no way to cook. They talked about meals compulsively and some began hoarding food. Concentration collapsed. They became irritable and withdrawn. Some ate far past comfortable once food came back."},
+   {q:"These were healthy, screened young men. The behaviour came from the restriction, not from them."},
+   {h:"Why it matters now"},
+   {p:"Almost everything on that list gets described today as a personal failing — no willpower, obsessed with food, out of control around a packet of biscuits. This study showed the cause runs the other way round. Eating too little produces the obsession."},
+   {p:"So if you have ever cut back and then found you could not stop thinking about food, that is not weakness. It is the expected result."}]},
+
+ {id:'signs', title:"How to tell if something is actually wrong", read:"3 min", art:'salad',
+  blurb:"For you, or for a friend you are worried about.",
+  short:["It usually starts as rules that each sound sensible on their own.",
+         "Weight is not on the warning list — someone can look completely fine.",
+         "You do not need to be sure, or in crisis, to talk to someone."],
+  body:[
+   {p:"Disordered eating rarely arrives as a dramatic moment. It arrives as a set of rules that seem reasonable one at a time, and only look strange when you list them together."},
+   {h:"Worth taking seriously"},
+   {list:["Rules that keep multiplying — first one food, then another, then a time of day",
+          "Feeling guilty or anxious rather than just full after a normal meal",
+          "Avoiding meals with other people, or eating differently alone",
+          "Thinking about food or your body so much that it crowds out school and friends",
+          "Exercising to cancel out something you ate",
+          "Checking your body, or weighing yourself, over and over",
+          "Periods becoming irregular or stopping",
+          "Feeling cold all the time, dizzy standing up, or tired for no reason"]},
+   {p:"Weight is left off that list on purpose. Someone's weight can look completely ordinary while all of this is happening."},
+   {h:"If it is your friend"},
+   {p:"The instinct is to say something about their body or their plate. Both tend to backfire — the first confirms that bodies are being watched, the second turns you into someone to hide from."},
+   {p:"What works better is talking about them as a person. That you have not seen them at lunch. That they seem tired. That you miss them. Then say you are not going anywhere, and mean it."},
+   {q:"You are not trying to fix them in one conversation. You are trying to be someone they do not have to hide from."},
+   {h:"If it is you"},
+   {p:"\"I think my thinking about food has got loud\" is a complete and sufficient thing to say to a doctor, a school counsellor or a parent. Early is easier than late. Tap Talk to someone at the top of any screen."}]},
+
+ {id:'feeds', title:"Why your feed makes you feel worse", read:"2 min", art:'glass',
+  blurb:"Apps show you more of whatever keeps you looking longest.",
+  short:["Your feed learns what holds your attention, not what is good for you.",
+         "Things that make you feel slightly bad hold attention very well.",
+         "Changing what you follow works better than trying to scroll less."],
+  body:[
+   {p:"A recommendation system does not know what a body is. It knows a video held your attention for eleven seconds instead of three, and it shows you more like it."},
+   {p:"Content that makes you feel slightly bad about yourself is unusually good at holding attention. You look longer, you compare, you check. The app reads that as interest and sends more. Nobody had to decide to do this to you."},
+   {h:"The comparison is not fair"},
+   {p:"You are comparing your ordinary self at an ordinary moment against one chosen frame, in chosen light, at a chosen angle, often edited afterwards. Even without editing, the pose and lighting do most of the work."},
+   {q:"You are comparing the inside of your life to the outside of everyone else's."},
+   {h:"What actually helps"},
+   {list:["Unfollow anyone whose posts reliably make you check your body afterwards",
+          "Use 'not interested' instead of scrolling past — scrolling past still counts as watching",
+          "Follow accounts about things you actually do, so the app learns something else",
+          "Notice your physical tell. Most people have one: a jaw clench, holding your breath"]},
+   {p:"None of this is about willpower. It is about changing what the app has to work with."}]},
+
+ {id:'move', title:"Movement, when it stops being good for you", read:"3 min", art:'plate',
+  blurb:"Exercise does a lot for you, right up until it becomes a debt.",
+  short:["Movement helps mood, sleep, bones and concentration — that is well established.",
+         "It turns unhelpful when it becomes something you owe after eating.",
+         "A good test: are you doing it to be able to do something, or to undo something?"],
+  body:[
+   {p:"There is very little argument about whether moving your body helps you. It improves mood and sleep, builds the bone you will carry for life, and makes concentrating easier. That part is settled."},
+   {h:"Where it turns"},
+   {p:"The shift is not about how much you do. It is about why. Movement stops working for you when it becomes payment — a thing you do because of what you ate, or a thing you panic about missing."},
+   {q:"Are you doing it to be able to do something, or to undo something?"},
+   {p:"That question sorts most cases quickly. Training because you want to swim further, carry your own bag up four flights, or last a whole match is one thing. Training because of a meal is another, even when the session looks identical from outside."},
+   {h:"Signs worth noticing"},
+   {list:["Exercising when ill or injured because missing it feels unbearable",
+          "Cancelling on people to train",
+          "Feeling guilty on rest days",
+          "Adding a session after eating more than you planned"]},
+   {p:"Rest days are not time off from progress. They are when the adaptation actually happens — the session is the stimulus, the recovery is the change."},
+   {p:"If movement has started feeling compulsory rather than chosen, that is worth saying out loud to someone, in the same way you would about food."}]}
+];
+
+const QUOTES=[
+ "Some days showing up is the whole win.",
+ "You can be a work in progress and still be enough today.",
+ "Food is also teta's kitchen, birthdays and Sunday lunch.",
+ "Speak to yourself like you would to your best friend.",
+ "Your worth has never fitted on a label.",
+ "Energy is for living, not just for getting through.",
+ "Trying a new food counts as an adventure.",
+ "A bad day is one day, not a verdict.",
+ "Asking for help is a strong move.",
+ "Sleep is not lazy.",
+ "Move because it feels good to be able to.",
+ "Sahtein. Enjoy your food.",
+ "You do not have to earn the food you eat.",
+ "Rest is not something you qualify for by being productive first.",
+ "Your body is the thing you experience life with. It is not a project.",
+ "Hunger is information, not a test of character.",
+ "Comparing your body to a photograph is comparing a Tuesday to an advert.",
+ "You are allowed to eat lunch.",
+ "Being strong is a thing you can do, not a thing you can see.",
+ "Nobody has ever thought their way to a better day on an empty stomach.",
+ "A rest day is part of the training, not a gap in it.",
+ "The body you are trying to fix is the one carrying you through the day."
+];
+
+/* 20 questions, five a day, seeded on the date */
+const QUIZ=[
+ {q:"What does your brain mainly run on?", a:["Protein","Glucose from carbs","Fat","Fibre"], c:1,
+  e:"Glucose, almost entirely. Your brain uses a big share of your daily energy despite being about 2% of your body weight."},
+ {q:"Roughly how much of your adult bone is built by age 18?", a:["About 30%","About 50%","About 90%","All of it"], c:2,
+  e:"Around 90%. It is very hard to add later, which is why eating enough during your teens matters so much."},
+ {q:"Iron from plants absorbs much better alongside…", a:["Tea","Vitamin C","Calcium","Nothing changes it"], c:1,
+  e:"Vitamin C substantially increases it. Lemon on lentils is doing real work. Tea and calcium actually reduce it."},
+ {q:"What are most 'detox' teas?", a:["Antioxidants","Laxatives","Extra fibre","Protein"], c:1,
+  e:"Mostly laxatives. Your liver and kidneys do the real work, continuously and for free."},
+ {q:"Which of these is a sign of disordered eating?", a:["Enjoying cooking","Feeling guilty after a normal meal","Eating later at weekends","Disliking a food"], c:1,
+  e:"Guilt after ordinary eating is one of the clearest early signals — more so than anything about weight."},
+ {q:"Why can eating very little fat stop periods?", a:["Fat is stored in the ovaries","Fat is a raw material for hormones","It reduces blood volume","It does not"], c:1,
+  e:"Sex hormones are built from fat and cholesterol. Too little, or too little food overall, can shut the cycle down."},
+ {q:"In the 1944 Minnesota study, the underfed men…", a:["Lost interest in food","Became obsessed with food","Were unaffected","Slept better"], c:1,
+  e:"They became obsessed — reading cookbooks, hoarding recipes, ritualising meals. They were healthy beforehand."},
+ {q:"What does ferritin measure?", a:["Blood sugar","Stored iron","Bone density","Hydration"], c:1,
+  e:"Stored iron. It drops before haemoglobin does, so it catches a problem earlier. Worth asking for by name."},
+ {q:"Weight gained the week before a period is usually…", a:["Fat","Muscle","Water","Bone"], c:2,
+  e:"Water. Hormonal, normal, temporary. It leaves on its own."},
+ {q:"Which pair gives a complete set of amino acids?", a:["Rice and lentils","Rice and potato","Bread and pasta","Lettuce and cucumber"], c:0,
+  e:"Grains and legumes fill each other's gaps, which is why rice-and-lentil dishes appear independently across the world."},
+ {q:"Eating disorders happen…", a:["Only in underweight people","Only in girls","In people of every body size","Only after 18"], c:2,
+  e:"Across every body size, gender and age. Most people who have one are not underweight."},
+ {q:"What is orthorexia?", a:["Fear of eating in public","Fixation on eating only 'pure' foods","Losing appetite when ill","An allergy to grains"], c:1,
+  e:"Rigid rules about food purity that start to shrink someone's life. It is treatable, and noticing it is the first step."},
+ {q:"Muscle soreness after training tells you…", a:["The session worked","You did something unfamiliar","You need to rest a week","Nothing at all"], c:1,
+  e:"Mostly that the movement was new to you. Plenty of effective training leaves you barely aching."},
+ {q:"When does your body actually adapt to training?", a:["During the session","During recovery","Only with supplements","It does not"], c:1,
+  e:"During recovery. The session is the stimulus; rest and food are when the change gets made."},
+ {q:"Cooking tomatoes in oil…", a:["Destroys their vitamins","Makes lycopene easier to absorb","Adds no benefit","Removes the fibre"], c:1,
+  e:"It makes lycopene considerably more available to you than eating them raw."},
+ {q:"Which is the most common nutrient deficiency in teenage girls worldwide?", a:["Vitamin C","Iron","Protein","Magnesium"], c:1,
+  e:"Iron, largely because requirements rise once periods start."},
+ {q:"Your feed shows you content based mainly on…", a:["What is true","What holds your attention","What your friends like","What is newest"], c:1,
+  e:"Watch time. Which is why things that make you feel slightly bad get shown to you more, not less."},
+ {q:"Skipping breakfast usually…", a:["Removes hunger","Moves hunger later","Has no effect","Improves focus"], c:1,
+  e:"It shifts hunger rather than removing it, and it makes concentrating through a school morning harder."},
+ {q:"What does the lemon in mujadara actually do?", a:["Adds vitamin D","Helps you absorb iron","Adds protein","Preserves the rice"], c:1,
+  e:"Its vitamin C makes the iron in the lentils far more absorbable. The taste is a bonus."},
+ {q:"A reasonable first step if you are worried about food is…", a:["Wait until it gets worse","Tell a doctor or counsellor","Look up a stricter plan","Weigh yourself daily"], c:1,
+  e:"Early is far easier to treat than late, and you do not need to be certain or in crisis to say something."}
+];
+
+const CW_WORDS=[
+ {w:"IRON",   c:"Mineral you lose with your period"},
+ {w:"LENTIL", c:"Half of mujadara"},
+ {w:"TAHINI", c:"Sesame paste that sinks in the jar"},
+ {w:"ENERGY", c:"What food actually gives you"},
+ {w:"SUMAC",  c:"Tart red spice on fattoush"},
+ {w:"FIBRE",  c:"Found in oats and beans"},
+ {w:"SLEEP",  c:"The recovery no supplement replaces"},
+ {w:"OATS",   c:"Soaked overnight in a jar"},
+ {w:"REST",   c:"You do not have to earn it"},
+ {w:"ZINC",   c:"Mineral for healing"},
+ {w:"WATER",  c:"What detox teas mostly move"},
+ {w:"MOOD",   c:"Eating too little wrecks it"},
+ {w:"LEMON",  c:"Squeeze it on lentils for the iron"},
+ {w:"BONE",   c:"90% of it is built by 18"},
+ {w:"CALCIUM",c:"Builds the bone you keep for life"},
+ {w:"PROTEIN",c:"Labneh, lentils and eggs are full of it"},
+ {w:"FOUL",   c:"Fava beans, lemon and a lot of oil"},
+ {w:"WALK",   c:"The most underrated movement there is"},
+ {w:"CUMIN",  c:"Warm spice in lentil soup"},
+ {w:"OLIVE",  c:"Its oil goes on everything here"}
+];
+
+const SEED_VOICES=[
+ {text:"I stopped eating lunch at school for most of year 10 because I thought it was discipline. What it actually was, was me falling asleep in double maths and not remembering anything from the morning. My grades dropped before my weight changed at all.",
+  who:"Anonymous, 16", sample:true},
+ {text:"My friend asked why I never came to the canteen anymore. She didn't say anything about food or my body, she just said she missed me. That's the sentence that made me tell someone.",
+  who:"Anonymous, 17", sample:true},
+ {text:"Nobody warned me that getting better would mean gaining weight, and that this would be the hardest part, not the eating. Hearing that out loud beforehand would have helped more than any meal plan.",
+  who:"Anonymous, 18", sample:true}
+];
+/* =======================================================================
+   DATES — everything rotates off the device's own clock
+   ======================================================================= */
+const pad=n=>String(n).padStart(2,'0');
+function dayStr(d){ d=d||new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayKey(){ const d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); }
+function daysBetween(a,b){ return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000); }
+function greeting(){
+  const h=new Date().getHours();
+  if(h<5)  return 'Still up';
+  if(h<12) return 'Good morning';
+  if(h<17) return 'Good afternoon';
+  if(h<22) return 'Good evening';
+  return 'Late one';
+}
+function mulberry32(a){
+  return function(){
+    a|=0; a=a+0x6D2B79F5|0;
+    let t=Math.imul(a^a>>>15,1|a);
+    t=t+Math.imul(t^t>>>7,61|t)^t;
+    return ((t^t>>>14)>>>0)/4294967296;
+  };
+}
+function shuffled(arr,rnd){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+const pickDaily=(arr,salt)=>arr.length?arr[Math.floor(mulberry32(todayKey()+salt)()*arr.length)]:null;
+
+/* =======================================================================
+   PROFILE + STREAK
+   ======================================================================= */
+function profile(){ return Store.get('profile',null); }
+function avoids(){ const p=profile(); return (p&&p.avoid)||[]; }
+
+function okToEat(r){
+  const bad=avoids();
+  return !r.has.some(h=>bad.includes(h));
+}
+function mealOptions(meal){
+  const all=RECIPES.filter(r=>r.meal===meal);
+  const safe=all.filter(okToEat);
+  return {list:safe,filtered:false};
+}
+/* today's pick, plus the rest as swaps — rotates on its own every day */
+function mealToday(meal,salt){
+  const {list,filtered}=mealOptions(meal);
+  if(!list.length) return null;
+  const swap=Store.get('swap',{});
+  const chosen=(swap.day===dayStr()&&swap[meal])?list.find(r=>r.id===swap[meal]):null;
+  const order=shuffled(list,mulberry32(todayKey()+salt));
+  return {pick:chosen||order[0], others:order.filter(r=>r.id!==(chosen||order[0]).id), filtered};
+}
+function swapMeal(meal,id){
+  const swap=Store.get('swap',{});
+  if(swap.day!==dayStr()) for(const k in swap) delete swap[k];
+  swap.day=dayStr(); swap[meal]=id;
+  Store.set('swap',swap);
+  render();
+}
+
+function touchStreak(){
+  const s=Store.get('streak',{last:null,count:0,best:0,days:0});
+  const t=dayStr();
+  if(s.last===t) return s;
+  if(s.last && daysBetween(s.last,t)===1) s.count=(s.count||0)+1;
+  else s.count=1;
+  s.days=(s.days||0)+1;
+  s.best=Math.max(s.best||0,s.count);
+  s.last=t;
+  Store.set('streak',s);
+  return s;
+}
+const streak=()=>Store.get('streak',{last:null,count:0,best:0,days:0});
+
+function mark(list,id){
+  const s=Store.get(list,[]);
+  if(!s.includes(id)){ s.push(id); Store.set(list,s); }
+}
+function unmark(list,id){
+  const s=Store.get(list,[]); const i=s.indexOf(id);
+  if(i>=0){ s.splice(i,1); Store.set(list,s); }
+}
+const has=(list,id)=>Store.get(list,[]).includes(id);
+
+/* =======================================================================
+   CROSSWORD
+   ======================================================================= */
+function buildCrossword(seed){
+  let best=null;
+  for(let attempt=0;attempt<50;attempt++){
+    const g=attemptCrossword(seed*31+attempt);
+    if(g.cols>11||g.rows>11) continue;
+    const score=g.entries.length*100-(g.rows+g.cols);
+    if(!best||score>best.score) best={score,g};
+    if(g.entries.length>=7) break;
+  }
+  return best?best.g:attemptCrossword(seed);
+}
+function attemptCrossword(seed){
+  const rnd=mulberry32(seed);
+  const N=13;
+  const grid=Array.from({length:N},()=>Array(N).fill(null));
+  const placed=[];
+  const words=shuffled(CW_WORDS,rnd).slice(0,8);
+
+  function fits(word,r,c,dir){
+    const len=word.length;
+    if(dir==='A'){ if(c<0||c+len>N||r<0||r>=N) return false; }
+    else          { if(r<0||r+len>N||c<0||c>=N) return false; }
+    let touches=0;
+    for(let i=0;i<len;i++){
+      const rr=dir==='A'?r:r+i, cc=dir==='A'?c+i:c;
+      const cur=grid[rr][cc];
+      if(cur && cur!==word[i]) return false;
+      if(cur===word[i]) touches++;
+      if(!cur){
+        if(dir==='A'){
+          if(rr>0 && grid[rr-1][cc]) return false;
+          if(rr<N-1 && grid[rr+1][cc]) return false;
+        } else {
+          if(cc>0 && grid[rr][cc-1]) return false;
+          if(cc<N-1 && grid[rr][cc+1]) return false;
+        }
+      }
+    }
+    if(dir==='A'){
+      if(c>0 && grid[r][c-1]) return false;
+      if(c+len<N && grid[r][c+len]) return false;
+    } else {
+      if(r>0 && grid[r-1][c]) return false;
+      if(r+len<N && grid[r+len][c]) return false;
+    }
+    return touches;
+  }
+  function put(word,r,c,dir,clue){
+    for(let i=0;i<word.length;i++){
+      const rr=dir==='A'?r:r+i, cc=dir==='A'?c+i:c;
+      grid[rr][cc]=word[i];
+    }
+    placed.push({word,r,c,dir,clue});
+  }
+  const first=words.shift();
+  put(first.w, Math.floor(N/2), Math.floor((N-first.w.length)/2), 'A', first.c);
+  for(const entry of words){
+    let best=null;
+    for(const p of placed){
+      for(let i=0;i<p.word.length;i++){
+        for(let j=0;j<entry.w.length;j++){
+          if(p.word[i]!==entry.w[j]) continue;
+          const dir=p.dir==='A'?'D':'A';
+          const r=p.dir==='A' ? p.r-j : p.r+i;
+          const c=p.dir==='A' ? p.c+i : p.c-j;
+          const t=fits(entry.w,r,c,dir);
+          if(t===false||t<1) continue;
+          const score=t*10-Math.abs(r-N/2)-Math.abs(c-N/2);
+          if(!best||score>best.score) best={score,r,c,dir};
+        }
+      }
+    }
+    if(best) put(entry.w,best.r,best.c,best.dir,entry.c);
+  }
+  let minR=N,maxR=0,minC=N,maxC=0;
+  for(let r=0;r<N;r++) for(let c=0;c<N;c++) if(grid[r][c]!==null){
+    minR=Math.min(minR,r); maxR=Math.max(maxR,r);
+    minC=Math.min(minC,c); maxC=Math.max(maxC,c);
+  }
+  const rows=maxR-minR+1, cols=maxC-minC+1;
+  const cells=Array.from({length:rows},(_,r)=>Array.from({length:cols},(_,c)=>grid[minR+r][minC+c]));
+  const entries=placed.map(p=>({...p, r:p.r-minR, c:p.c-minC}));
+  const nums=Array.from({length:rows},()=>Array(cols).fill(0));
+  let n=0;
+  entries.sort((a,b)=> a.r-b.r || a.c-b.c);
+  for(const e of entries){
+    if(!nums[e.r][e.c]) nums[e.r][e.c]=++n;
+    e.num=nums[e.r][e.c];
+  }
+  return {cells,entries,rows,cols,nums};
+}
+
+/* =======================================================================
+   ROUTER
+   ======================================================================= */
+const ICONS={
+  home:'<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  food:'<path d="M7 3v7a2 2 0 0 0 4 0V3"/><path d="M9 10v11"/><path d="M17 3c-1.5 1.5-2 3.5-2 5.5S15.5 12 17 12v9"/>',
+  move:'<path d="M13 4.5a1.4 1.4 0 1 0 0-.1"/><path d="M7 21l2.5-5.5L13 13l-1-4.5L8.5 10 7 13"/><path d="M12 8.5 16 10l2 3.5"/><path d="m13 13 2.5 3 .5 5"/>',
+  learn:'<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5z"/>',
+  you:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/>',
+  ask:'<path d="M20.5 12c0 4.1-3.8 7.4-8.5 7.4a9.7 9.7 0 0 1-2.6-.35L4.5 20.5l1.3-3.6A7 7 0 0 1 3.5 12c0-4.1 3.8-7.4 8.5-7.4s8.5 3.3 8.5 7.4z"/>'
+};
+const TABS=[{id:'food',label:'Food'},{id:'move',label:'Move'},{id:'home',label:'Home'},{id:'learn',label:'Learn'},{id:'you',label:'You'}];
+const PARENT={article:'learn', myths:'learn', ask:'learn', daily:'home',
+              recipe:'food', movedet:'move',
+              themes:'you', saved:'you', checkin:'you', voices:'you', lock:'you'};
+
+let route={view:'home',arg:null};
+const toTop=()=>{ const m=document.getElementById('main'); if(m) m.scrollTop=0; };
+
+function go(view,arg){
+  route={view,arg:arg??null};
+  location.hash='#/'+view+(arg?'/'+arg:'');
+  render(true);
+  toTop();
+}
+addEventListener('hashchange',()=>{
+  const parts=location.hash.replace(/^#\//,'').split('/');
+  const v=parts[0]||'home';
+  if(v!==route.view||(parts[1]||null)!==route.arg){
+    route={view:v,arg:parts[1]||null}; render(true); toTop();
+  }
+});
+function buildTabs(){
+  const el=document.getElementById('tabs');
+  el.innerHTML='';
+  for(const t of TABS){
+    const b=document.createElement('button');
+    b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[t.id]+'</svg><span>'+t.label+'</span>';
+    b.onclick=()=>go(t.id);
+    el.appendChild(b);
+  }
+  markTabs();
+}
+function markTabs(){
+  const active=PARENT[route.view]||route.view;
+  [...document.getElementById('tabs').children].forEach((btn,i)=>{
+    if(TABS[i].id===active) btn.setAttribute('aria-current','page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+
+const row=(title,sub,onclick,pic)=>
+  `<button class="row" onclick="${onclick}">
+     ${pic?pic:''}
+     <span class="txt"><span class="t">${esc(title)}</span>${sub?`<span class="s">${esc(sub)}</span>`:''}</span>
+     <span class="chev" aria-hidden="true">›</span>
+   </button>`;
+/* =======================================================================
+   HELPLINES
+   ======================================================================= */
+const HELPLINES=[
+ {name:"Embrace Lifeline", num:"1564",
+  det:"Lebanon's national emotional support and suicide prevention line. Free, confidential, and you do not have to be in crisis to call."},
+ {name:"National Alliance for Eating Disorders", num:"1-866-662-1235",
+  det:"A helpline staffed by licensed clinicians. International, English-speaking."}
+];
+
+/* =======================================================================
+   ONBOARDING
+   ======================================================================= */
+let onbStep=0, onbAvoid=[], onbTheme=Store.get('theme','fresh');
+
+function showOnboarding(){
+  onbStep=0; onbAvoid=[]; onbTheme=Store.get('theme','fresh');
+  drawOnb();
+}
+function drawOnb(){
+  const host=document.getElementById('onb');
+  const dots=`<div class="dotrow">${[0,1,2].map(i=>`<i class="${i<=onbStep?'on':''}"></i>`).join('')}</div>`;
+  let inner='';
+
+  if(onbStep===0){
+    inner=`${dots}
+      <div style="text-align:center;padding:14px 0 6px">${monkey(104,30)}</div>
+      <h1 style="margin-top:18px">Hi. I'm the one who answers the awkward questions.</h1>
+      <p class="lede" style="font-size:17px">Fuel4Life is about food, bodies and energy — without calorie counts, weigh-ins or anyone telling you to shrink.</p>
+      <p class="lede">Two quick questions and you're in.</p>
+      <div style="margin-top:auto;padding-top:26px">
+        <button class="btn" style="width:100%" onclick="onbNext()">Start</button>
+      </div>`;
+  }
+
+  if(onbStep===1){
+    inner=`${dots}
+      <h1>Anything you don't eat?</h1>
+      <p class="lede">I'll keep it out of your daily meals. Tap all that apply.</p>
+      <div class="pillrow" style="margin:22px 0">
+        ${AVOID.map(a=>`<button class="pill" aria-pressed="${onbAvoid.includes(a.id)}"
+           onclick="onbToggle('${a.id}')">${esc(a.label)}</button>`).join('')}
+      </div>
+      <div class="note"><p>If you have a real allergy, always check the ingredients yourself — this filter helps, but it is not a safety system.</p></div>
+      <div style="margin-top:auto;padding-top:26px;display:flex;gap:10px">
+        <button class="btn ghost" style="flex:1" onclick="onbAvoid=[];onbNext()">Nothing</button>
+        <button class="btn" style="flex:1" onclick="onbNext()">Next</button>
+      </div>`;
+  }
+
+  if(onbStep===2){
+    inner=`${dots}
+      <h1>Pick a look</h1>
+      <p class="lede">You can change this any time from the You tab.</p>
+      <div class="themes" style="margin:22px 0">
+        ${THEMES.map(t=>`
+          <button class="swatch" aria-pressed="${onbTheme===t.id}" onclick="onbPickTheme('${t.id}')">
+            <span class="dots">${t.dots.map(d=>`<i style="background:${d}"></i>`).join('')}</span>
+            <span class="nm">${esc(t.name)}</span>
+            <span class="sub">${esc(t.sub)}</span>
+          </button>`).join('')}
+      </div>
+      <div style="margin-top:auto;padding-top:26px">
+        <button class="btn" style="width:100%" onclick="onbFinish()">Done</button>
+      </div>`;
+  }
+
+  host.innerHTML=`<div class="onb"><div class="inner">${inner}</div></div>`;
+}
+function onbNext(){ onbStep++; drawOnb(); }
+function onbToggle(id){
+  const i=onbAvoid.indexOf(id);
+  if(i>=0) onbAvoid.splice(i,1); else onbAvoid.push(id);
+  drawOnb();
+}
+function onbPickTheme(id){ onbTheme=id; applyTheme(id); drawOnb(); }
+function onbFinish(){
+  Store.set('profile',{avoid:onbAvoid, since:dayStr()});
+  applyTheme(onbTheme);
+  document.getElementById('onb').innerHTML='';
+  touchStreak();
+  render(true);
+}
+
+/* =======================================================================
+   TODAY
+   ======================================================================= */
+let heroIndex=0;
+let quoteShift=0;
+function viewHome(){
+  const m=MYTHS[(heroIndex+todayKey())%MYTHS.length], quote=QUOTES[(todayKey()+quoteShift)%QUOTES.length];
+  const tile=(t,art,to,i)=>`<button class="tile" style="background:var(--p${i})" onclick="go('${to}')">${dish(art,'tileart',i-1)}<b>${t}</b></button>`;
+  return `
+  <section class="hello">${monkey(64,20)}<div><p class="lbl" style="margin:0">${greeting()}</p><h1>Ready for today?</h1><p class="lbl" style="margin:4px 0 0">${streak().count||1} day streak ✨</p></div></section>
+  <section><div class="quote"><p>${esc(quote)}</p><button class="btn ghost" style="margin-top:12px" onclick="quoteShift++;render()">Another one</button></div></section>
+  <section><h2>On the menu</h2><div class="slide">${['breakfast','lunch','dinner'].map((k,i)=>{const x=mealToday(k,31+i*5);return x?`<button class="mini" onclick="go('recipe','${x.pick.id}')">${dish(x.pick.art,'dish',i)}<b>${esc(x.pick.title)}</b><span class="lbl">${k}</span></button>`:''}).join('')}</div></section>
+  <section class="tiles">${tile('Daily puzzle','grid','daily',2)}${tile('Library','book','learn',3)}${tile('Get moving','spark','move',4)}${tile('Recipes','hummus','food',1)}</section>
+  <section class="card"><p class="lbl">Myth or fact? Myth.</p><p><span class="claim">${esc(m.claim)}</span></p><p>${esc(m.fix)}</p><button class="btn ghost" onclick="heroIndex++;render()">Next myth</button></section>
+  <section class="note"><p>Information, not medical advice. For anything about your own body, talk to a doctor.</p></section>`;
+}
+
+let foodTab='today', filterOpen=false;
+function viewFood(){
+  const av=avoids(), keys=['breakfast','lunch','dinner','snack'];
+  const card=(r,i)=>`<button class="mini" onclick="go('recipe','${r.id}')">${dish(r.art,'dish',i)}<b>${esc(r.title)}</b><span class="lbl">${r.time}</span></button>`;
+  const body=foodTab==='today'
+    ? keys.slice(0,3).map((k,i)=>{const x=mealToday(k,31+i*5);return `<section><h2 style="text-transform:capitalize;margin-bottom:10px">${k}</h2>${x?`<div class="grid1">${card(x.pick,i)}</div>${x.others.length?`<button class="btn ghost" onclick="swapMeal('${k}','${x.others[x.others.length-1].id}')">Swap ↻</button>`:''}`:'<p class="note">Nothing matches your filters.</p>'}</section>`}).join('')
+    : `<div class="grid2">${mealOptions(foodTab).list.map(card).join('')||'<p class="note">Nothing matches your filters.</p>'}</div>`;
+  return `
+  <section class="mealhead"><h1>Food</h1><button class="pill" aria-expanded="${filterOpen}" onclick="filterOpen=!filterOpen;render()">Filter${av.length?' ('+av.length+')':''}</button></section>
+  ${filterOpen?`<section class="card"><div class="pillrow">${AVOID.map(a=>`<button class="pill" aria-pressed="${av.includes(a.id)}" onclick="toggleAvoid('${a.id}')">No ${a.label.toLowerCase()}</button>`).join('')}</div><p class="lbl" style="margin-top:10px">Real allergy? Always check labels too.</p></section>`:''}
+  <div class="pillrow" style="margin-bottom:18px">${['today',...keys].map(k=>`<button class="pill" style="text-transform:capitalize" aria-pressed="${foodTab===k}" onclick="foodTab='${k}';render()">${k==='snack'?'snacks':k}</button>`).join('')}</div>${body}`;
+}
+
+function viewRecipe(id){
+  const r=RECIPES.find(x=>x.id===id);
+  if(!r) return `<section><h1>Not found</h1><p><button class="btn" onclick="go('food')">Back to Food</button></p></section>`;
+  const saved=has('saved','recipe:'+r.id);
+  const cooked=has('cooked',r.id);
+  const bad=r.has.filter(h=>avoids().includes(h));
+  return `
+  <button class="back" onclick="go('food')">‹ Food</button>
+  <article>
+    ${dish(r.art,'dish',MEALS.findIndex(m=>m.id===r.meal))}
+    <h1>${esc(r.title)}</h1>
+    <p class="meta">${esc(MEALS.find(m=>m.id===r.meal).label)}, ${esc(r.time)}</p>
+    ${bad.length?`<div class="note" style="margin-top:14px;background:var(--alert);color:var(--ink)">
+      <p><strong>Heads up.</strong> This one contains ${bad.map(x=>esc(AVOID.find(a=>a.id===x).label.toLowerCase())).join(' and ')}, which you said you avoid.</p></div>`:''}
+    <p style="margin-top:14px">${esc(r.blurb)}</p>
+    <p style="margin-top:10px">${r.has.length?r.has.map(h=>`<span class="flag">Contains ${esc(AVOID.find(a=>a.id===h).label.toLowerCase())}</span>`).join(''):'<span class="flag">No common allergens</span>'}</p>
+
+    <h2 style="margin-top:24px">What you need</h2>
+    <ul class="ing" style="margin-top:10px">${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+    <h2 style="margin-top:26px">How</h2>
+    <ol class="steps" style="margin-top:14px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="short" style="margin-top:22px">
+      <p class="lbl">Why this works</p>
+      <ul><li>${esc(r.why)}</li></ul>
+    </div>
+    <div style="display:flex;gap:10px;margin:22px 0 0;flex-wrap:wrap">
+      <button class="btn ${cooked?'tint':'ghost'}" onclick="toggleCooked('${r.id}')">${cooked?'Made it ✓':'I made this'}</button>
+      <button class="btn ghost" onclick="toggleSave('recipe:${r.id}')">${saved?'Saved ✓':'Save'}</button>
+    </div>
+  </article>`;
+}
+function toggleCooked(id){ has('cooked',id)?unmark('cooked',id):mark('cooked',id); render(); }
+function toggleSave(key){ has('saved',key)?unmark('saved',key):mark('saved',key); render(); }
+
+/* =======================================================================
+   MOVE
+   ======================================================================= */
+let moveFilter={mins:null,mood:null};
+function viewMove(){
+  const list=MOVES.filter(m=>!moveFilter.mood||m.mood.includes(moveFilter.mood));
+  return `<section><h1>Move</h1><p class="lede">How do you feel?</p></section>
+  <section class="pillrow">${MOODS.map(m=>`<button class="pill" aria-pressed="${moveFilter.mood===m.id}" onclick="setMove('mood','${m.id}')">${m.label}</button>`).join('')}</section>
+  <section>${list.map(m=>row(m.title,m.mins+' min'+(has('moved',m.id)?' · done':''),`go('movedet','${m.id}')`)).join('')}</section>
+  ;
+}
+function setMove(k,v){ moveFilter[k]=moveFilter[k]===v?null:v; render(); }
+
+function viewMoveDet(id){
+  const m=MOVES.find(x=>x.id===id);
+  if(!m) return `<section><h1>Not found</h1><p><button class="btn" onclick="go('move')">Back to Move</button></p></section>`;
+  const done=has('moved',m.id);
+  return `
+  <button class="back" onclick="go('move')">‹ Move</button>
+  <article>
+    <h1>${esc(m.title)}</h1>
+    <p class="meta">${m.mins} min · ${m.mood.map(x=>esc(MOODS.find(o=>o.id===x).label)).join(', ')}</p>
+    <p style="margin-top:14px">${esc(m.blurb)}</p>
+    <h2 style="margin-top:24px">How</h2>
+    <ol class="steps" style="margin-top:14px">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="short" style="margin-top:22px"><p class="lbl">Worth knowing</p><ul><li>${esc(m.note)}</li></ul></div>
+    <p style="margin:22px 0 0">
+      <button class="btn ${done?'tint':''}" onclick="has('moved','${m.id}')?unmark('moved','${m.id}'):mark('moved','${m.id}');render()">${done?'Done ✓':'I did this'}</button>
+    </p>
+  </article>`;
+}
+
+/* =======================================================================
+   LEARN
+   ======================================================================= */
+let openShelf='';
+function viewLearn(){
+  const shelf=(id,name,inner)=>`<details class="acc shelf" ${openShelf===id?'open':''} ontoggle="if(this.open)openShelf='${id}'"><summary><span class="spines"><i></i><i></i><i></i></span>${name}<span class="plus">+</span></summary><div class="shelfin">${inner}</div></details>`;
+  const books=ids=>`<div class="grid2">${ids.map((id,i)=>{const a=ARTICLES.find(x=>x.id===id);return `<button class="book" style="background:var(--p${i%4+1})" onclick="go('article','${id}')"><b>${esc(a.title)}</b><span class="lbl">${a.read}${has('read',id)?' · read':''}</span></button>`}).join('')}</div>`;
+  return `<section><h1>The library</h1><p class="lede">Pick a shelf.</p></section>
+  ${shelf('body','Your body',books(['teens','restrict']))}${shelf('mind','Mind and feeds',books(['signs','feeds']))}${shelf('move','Movement',books(['move']))}
+  ${shelf('myth','Myth busting',MYTHS.map(m=>`<details class="acc"><summary>${esc(m.claim)}<span class="plus">+</span></summary><p class="ans">${esc(m.fix)}</p></details>`).join(''))}
+  ${row('Stories','From people who have been through it',`go('voices')`)}`;
+}
+
+function viewArticle(id){
+  const a=ARTICLES.find(x=>x.id===id);
+  if(!a) return `<section><h1>Not found</h1><p><button class="btn" onclick="go('learn')">Back to Learn</button></p></section>`;
+  mark('read',a.id);
+  const saved=has('saved','article:'+a.id);
+  return `
+  <button class="back" onclick="go('learn')">‹ Learn</button>
+  <article>
+    <h1>${esc(a.title)}</h1>
+    <p class="meta">${esc(a.read)} read</p>
+    <div class="short"><p class="lbl">In short</p>
+      <ul>${a.short.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+    <div class="body">
+      ${a.body.map(b=>{
+        if(b.h) return `<h3>${esc(b.h)}</h3>`;
+        if(b.q) return `<p class="pull">${esc(b.q)}</p>`;
+        if(b.list) return `<ul>${b.list.map(li=>`<li>${esc(li)}</li>`).join('')}</ul>`;
+        return `<p>${esc(b.p)}</p>`;
+      }).join('')}
+    </div>
+    <p style="margin:24px 0 0">
+      <button class="btn ${saved?'tint':'ghost'}" onclick="toggleSave('article:${a.id}')">${saved?'Saved ✓':'Save this'}</button>
+    </p>
+  </article>`;
+}
+
+/* =======================================================================
+   DAILY — quiz + crossword, both reseeded at midnight local time
+   ======================================================================= */
+let quizState=null;
+function viewDaily(){
+  const qs=shuffled(QUIZ,mulberry32(todayKey()+101)).slice(0,5);
+  const stored=Store.get('quiz',{});
+  if(!quizState||quizState.day!==dayStr()){
+    quizState={day:dayStr(), answers:(stored.day===dayStr()?stored.answers:{})||{}};
+  }
+  quizState.qs=qs;
+  const done=Object.keys(quizState.answers).length;
+  const score=Object.entries(quizState.answers).filter(([i,v])=>v===qs[i].c).length;
+  return `
+  <button class="back" onclick="go('home')">‹ Today</button>
+  <section>
+    <h1>Daily</h1>
+    <p class="lede">A new quiz and crossword every morning. Everyone opening the app today gets the same ones.</p>
+  </section>
+  <section>
+    <h2>Five questions</h2>
+    <p class="lede">${done===5?`You got ${score} out of 5.`:`${done} of 5 answered.`}</p>
+    <div style="margin-top:14px">
+      ${qs.map((q,i)=>{
+        const picked=quizState.answers[i];
+        const answered=picked!==undefined;
+        return `<div class="q">
+          <div class="prompt">${i+1}. ${esc(q.q)}</div>
+          ${q.a.map((opt,j)=>{
+            let cls='opt';
+            if(answered && j===q.c) cls+=' right';
+            else if(answered && j===picked) cls+=' wrong';
+            return `<button class="${cls}" ${answered?'disabled':''} onclick="answer(${i},${j})">${esc(opt)}</button>`;
+          }).join('')}
+          ${answered?`<p class="explain">${esc(q.e)}</p>`:''}
+        </div>`;
+      }).join('')}
+    </div>
+  </section>
+  <section>
+    <h2>Crossword</h2>
+    <p class="lede">Tap a square. The clue for it shows above.</p>
+    <div id="cw-host" style="margin-top:14px"></div>
+  </section>`;
+}
+function answer(i,j){
+  quizState.answers[i]=j;
+  Store.set('quiz',{day:dayStr(),answers:quizState.answers});
+  if(quizState.qs[i].c===j) mark('qbank', quizState.qs[i].q);
+  render();
+}
+
+let cwData=null, cwDir='A';
+function mountCrossword(){
+  const host=document.getElementById('cw-host');
+  if(!host) return;
+  cwData=buildCrossword(todayKey()+55);
+  const {cells,entries,rows,cols,nums}=cwData;
+  const saved=Store.get('cw',{});
+  const letters=(saved.day===dayStr()?saved.letters:{})||{};
+
+  const bar=document.createElement('div');
+  bar.className='cluebar';
+  bar.innerHTML='<span class="n"></span><span class="c">Tap a square to see its clue.</span>';
+
+  const grid=document.createElement('div');
+  grid.className='cw';
+  grid.style.gridTemplateColumns=`repeat(${cols},var(--cell))`;
+  const avail=host.clientWidth||340;
+  const cell=Math.max(20,Math.min(42,Math.floor((avail-6-(cols-1)*2)/cols)));
+  grid.style.setProperty('--cell',cell+'px');
+
+  function entriesAt(r,c){
+    return cwData.entries.filter(e=> e.dir==='A'
+      ? (e.r===r && c>=e.c && c<e.c+e.word.length)
+      : (e.c===c && r>=e.r && r<e.r+e.word.length));
+  }
+  function highlight(r,c){
+    grid.querySelectorAll('.cell.here').forEach(x=>x.classList.remove('here'));
+    const here=entriesAt(r,c);
+    const e=here.find(x=>x.dir===cwDir)||here[0];
+    if(!e) return;
+    cwDir=e.dir;
+    for(let i=0;i<e.word.length;i++){
+      const rr=e.dir==='A'?e.r:e.r+i, cc=e.dir==='A'?e.c+i:e.c;
+      const inp=grid.querySelector(`input[data-r="${rr}"][data-c="${cc}"]`);
+      if(inp) inp.parentElement.classList.add('here');
+    }
+    bar.querySelector('.n').textContent=e.num+(e.dir==='A'?' across':' down');
+    bar.querySelector('.c').textContent=e.clue;
+    let btn=bar.querySelector('button');
+    if(here.length>1 && !btn){ btn=document.createElement('button'); btn.textContent='Switch'; bar.appendChild(btn); }
+    if(btn){ btn.style.display=here.length>1?'':'none';
+             btn.onclick=()=>{ cwDir=cwDir==='A'?'D':'A'; highlight(r,c); }; }
+  }
+
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const div=document.createElement('div');
+    div.className='cell'+(cells[r][c]?' open':'');
+    if(cells[r][c]){
+      if(nums[r][c]) div.insertAdjacentHTML('beforeend',`<span class="num">${nums[r][c]}</span>`);
+      const inp=document.createElement('input');
+      inp.maxLength=1; inp.dataset.r=r; inp.dataset.c=c;
+      inp.setAttribute('inputmode','text');
+      inp.setAttribute('autocapitalize','characters');
+      inp.setAttribute('aria-label',`row ${r+1} column ${c+1}`);
+      inp.value=letters[r+','+c]||'';
+      inp.onfocus=()=>highlight(r,c);
+      inp.oninput=e=>{
+        const v=e.target.value.replace(/[^A-Za-z]/g,'').toUpperCase();
+        e.target.value=v;
+        letters[r+','+c]=v;
+        Store.set('cw',{day:dayStr(),letters});
+        if(v){
+          const nx=cwDir==='A'
+            ? grid.querySelector(`input[data-r="${r}"][data-c="${c+1}"]`)
+            : grid.querySelector(`input[data-r="${r+1}"][data-c="${c}"]`);
+          if(nx) nx.focus();
+        }
+        paint(grid);
+      };
+      div.appendChild(inp);
+    }
+    grid.appendChild(div);
+  }
+
+  const across=entries.filter(e=>e.dir==='A').sort((a,b)=>a.num-b.num);
+  const down  =entries.filter(e=>e.dir==='D').sort((a,b)=>a.num-b.num);
+  const list=document.createElement('details');
+  list.className='clues';
+  list.innerHTML=`<summary>All clues</summary>
+    <h4>Across</h4><ol>${across.map(e=>`<li value="${e.num}">${esc(e.clue)}</li>`).join('')}</ol>
+    <h4>Down</h4><ol>${down.map(e=>`<li value="${e.num}">${esc(e.clue)}</li>`).join('')}</ol>`;
+
+  host.innerHTML=''; host.appendChild(bar); host.appendChild(grid); host.appendChild(list);
+  paint(grid);
+}
+function paint(grid){
+  if(!cwData) return;
+  let all=true;
+  for(const e of cwData.entries){
+    let ok=true;
+    for(let i=0;i<e.word.length;i++){
+      const r=e.dir==='A'?e.r:e.r+i, c=e.dir==='A'?e.c+i:e.c;
+      const inp=grid.querySelector(`input[data-r="${r}"][data-c="${c}"]`);
+      if(!inp||inp.value!==e.word[i]){ ok=false; break; }
+    }
+    if(!ok){ all=false; continue; }
+    for(let i=0;i<e.word.length;i++){
+      const r=e.dir==='A'?e.r:e.r+i, c=e.dir==='A'?e.c+i:e.c;
+      const inp=grid.querySelector(`input[data-r="${r}"][data-c="${c}"]`);
+      if(inp) inp.parentElement.classList.add('done');
+    }
+  }
+  if(all) mark('cwdone',dayStr());
+}
+
+/* =======================================================================
+   ASK
+   ======================================================================= */
+function pct(a,b){ return b?Math.round(a/b*100):0; }
+function viewYou(){
+  const s=streak();
+  const readN=Store.get('read',[]).length, cookN=Store.get('cooked',[]).length;
+  const moveN=Store.get('moved',[]).length, qN=Store.get('qbank',[]).length;
+  const overall=Math.round((pct(readN,ARTICLES.length)+pct(cookN,RECIPES.length)
+                +pct(moveN,MOVES.length)+pct(qN,QUIZ.length))/4);
+  const hist=Store.get('checkins',[]);
+  const last=hist.length?hist[hist.length-1].date:null;
+  const due=!last||daysBetween(last,dayStr())>=28;
+  const saved=Store.get('saved',[]).length;
+
+  return `
+  <section>
+    <h1>You</h1>
+    <p class="lede">Everything here stays on this device. There is no account and nothing is uploaded.</p>
+  </section>
+
+  <section>
+    <div class="streak">
+      <div class="big">${s.count||0}</div>
+      <div style="font-weight:700;margin-top:6px">day${s.count===1?'':'s'} in a row</div>
+      <div style="font-size:13px;opacity:.75;margin-top:4px">Best: ${s.best||0} · ${s.days||0} days total</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you have got through</h2>
+    <div class="duo" style="margin-top:12px">
+      <div class="stat"><div class="big">${pct(readN,ARTICLES.length)}%</div><div class="cap">Reads · ${readN} of ${ARTICLES.length}</div>
+        <div class="bar"><i style="width:${pct(readN,ARTICLES.length)}%;background:var(--t1)"></i></div></div>
+      <div class="stat"><div class="big">${pct(cookN,RECIPES.length)}%</div><div class="cap">Recipes cooked · ${cookN} of ${RECIPES.length}</div>
+        <div class="bar"><i style="width:${pct(cookN,RECIPES.length)}%;background:var(--t2)"></i></div></div>
+      <div class="stat"><div class="big">${pct(moveN,MOVES.length)}%</div><div class="cap">Ways to move tried · ${moveN} of ${MOVES.length}</div>
+        <div class="bar"><i style="width:${pct(moveN,MOVES.length)}%;background:var(--t3)"></i></div></div>
+      <div class="stat"><div class="big">${pct(qN,QUIZ.length)}%</div><div class="cap">Quiz questions nailed · ${qN} of ${QUIZ.length}</div>
+        <div class="bar"><i style="width:${pct(qN,QUIZ.length)}%;background:var(--t1)"></i></div></div>
+    </div>
+    <div class="stat" style="margin-top:10px">
+      <div class="big">${overall}%</div><div class="cap">Of everything in the app, explored</div>
+      <div class="bar"><i style="width:${overall}%"></i></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Monthly check-in</h2>
+    ${due
+      ? `<p class="lede">Five questions about how the month has actually felt. No weights, no measurements.</p>
+         <p style="margin-top:12px"><button class="btn" onclick="go('checkin')">${last?"Do this month's":'Do your first one'}</button></p>`
+      : `<p class="lede">Done for this month. Next one in ${28-daysBetween(last,dayStr())} days.</p>`}
+    ${hist.length?`<div style="margin-top:14px">${trendBlock(hist)}</div>`:''}
+  </section>
+
+  <section>
+    ${!isInstalled()?row('Add to home screen','Opens like a normal app, works offline',`installApp()`,thumb('grid',1)):''}
+    ${row('Screen lock', lockSet()?'PIN is on':'Off — anyone with your phone can read this', `go('lock')`, thumb('spark',0))}
+    ${row('Look and feel', (THEMES.find(t=>t.id===Store.get('theme','fresh'))||THEMES[0]).name, `go('themes')`)}
+    ${row('Saved', saved?saved+' thing'+(saved===1?'':'s'):'Nothing yet', `go('saved')`)}
+    ${row('Stories','Anonymous, from other people',`go('voices')`)}
+  </section>
+
+  <section>
+    <div class="note"><p><strong>Medical disclaimer.</strong> Fuel4Life is general health education. It is not a diagnosis or a treatment plan, and it is not a substitute for a doctor. Talk to one before changing how you eat or move, especially if you have a health condition or take medication.</p></div>
+    <p style="margin-top:14px"><button class="btn ghost" onclick="clearAll()">Clear everything on this device</button></p>
+  </section>`;
+}
+function trendBlock(hist){
+  const recent=hist.slice(-3);
+  return `<div class="card">
+    <p class="lbl">Last ${recent.length} check-in${recent.length===1?'':'s'}</p>
+    ${Object.keys(CHECK_TRENDS).map(k=>{
+      const vals=recent.map(h=>h[k]||0);
+      const now=vals[vals.length-1], before=vals.length>1?vals[0]:null;
+      const dir=before===null?'':(now>before?' ↑':now<before?' ↓':' →');
+      return `<div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
+        <span style="width:84px;font-size:14px;font-weight:700;flex:none">${CHECK_TRENDS[k]}</span>
+        <span class="bar" style="flex:1;margin:0"><i style="width:${now/4*100}%"></i></span>
+        <span style="width:26px;text-align:right;font-size:14px;color:var(--ink-45)">${dir}</span>
+      </div>`;
+    }).join('')}
+    <p style="margin:12px 0 0;font-size:13.5px;color:var(--ink-45)">Arrows compare against your oldest of these ${recent.length}. It is a mood and energy picture, not a score.</p>
+  </div>`;
+}
+
+let checkAnswers={};
+function viewCheckin(){
+  const all=CHECKIN.every(c=>checkAnswers[c.id]);
+  return `
+  <button class="back" onclick="go('you')">‹ You</button>
+  <section>
+    <h1>How has the month been?</h1>
+    <p class="lede">Five questions about energy, sleep and mood. Nothing about weight or measurements — tracking those is one of the things that makes people feel worse, not better.</p>
+  </section>
+  ${CHECKIN.map(c=>`
+    <section>
+      <p style="font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:11px">${esc(c.q)}</p>
+      <div class="pillrow">
+        ${c.a.map((opt,i)=>`<button class="pill" aria-pressed="${checkAnswers[c.id]===i+1}"
+          onclick="checkAnswers['${c.id}']=${i+1};render()">${esc(opt)}</button>`).join('')}
+      </div>
+    </section>`).join('')}
+  <section>
+    <button class="btn" style="width:100%" ${all?'':'disabled'} onclick="saveCheckin()">${all?'Save this month':'Answer all five'}</button>
+  </section>`;
+}
+function saveCheckin(){
+  const hist=Store.get('checkins',[]);
+  hist.push({date:dayStr(),...checkAnswers});
+  Store.set('checkins',hist);
+  checkAnswers={};
+  go('you');
+}
+
+function viewLock(){
+  const on=!!lockSet();
+  return `
+  <button class="back" onclick="go('you')">‹ You</button>
+  <section>
+    <h1>Screen lock</h1>
+    <p class="lede">A PIN you enter when the app opens.</p>
+  </section>
+  <section>
+    ${on
+      ? `<p style="margin-bottom:14px">The lock is on.</p>
+         <div style="display:flex;gap:10px;flex-wrap:wrap">
+           <button class="btn" onclick="startSetPin()">Change PIN</button>
+           <button class="btn ghost" onclick="startOffPin()">Turn it off</button>
+         </div>`
+      : `<button class="btn" onclick="startSetPin()">Set a PIN</button>`}
+  </section>
+  <section>
+    <div class="note"><p><strong>What this does.</strong> It stops someone who picks up your phone from opening the app and reading your check-ins, saved things and stories.</p></div>
+    <div class="note" style="margin-top:10px"><p><strong>What it does not do.</strong> It is a screen lock, not encryption. What you have written is still stored in plain text on the phone, and anyone who knows how to look at browser storage could read it. Do not treat it as a safe.</p></div>
+    <div class="note" style="margin-top:10px"><p><strong>There is no reset.</strong> Nobody can recover a forgotten PIN, because there is no account and no server. Forgetting it means deleting everything the app has saved.</p></div>
+  </section>`;
+}
+
+function viewThemes(){
+  const cur=Store.get('theme','fresh');
+  const av=avoids();
+  return `
+  <button class="back" onclick="go('you')">‹ You</button>
+  <section>
+    <h1>Look and feel</h1>
+    <p class="lede">Changes straight away, everywhere.</p>
+  </section>
+  <section>
+    <div class="themes">
+      ${THEMES.map(t=>`
+        <button class="swatch" aria-pressed="${cur===t.id}" onclick="applyTheme('${t.id}');render()">
+          <span class="dots">${t.dots.map(d=>`<i style="background:${d}"></i>`).join('')}</span>
+          <span class="nm">${esc(t.name)}</span>
+          <span class="sub">${esc(t.sub)}</span>
+        </button>`).join('')}
+    </div>
+  </section>
+  <section>
+    <h2>Text size</h2>
+    <p class="lede">Makes everything bigger, not just this screen.</p>
+    <div class="pillrow" style="margin-top:12px">
+      ${SIZES.map(s=>`<button class="pill" aria-pressed="${Store.get('size','normal')===s.id}"
+        onclick="applySize('${s.id}');render()">${esc(s.label)}</button>`).join('')}
+    </div>
+  </section>
+  <section>
+    <h2>What you don't eat</h2>
+    <p class="lede">Your daily meals skip these.</p>
+    <div class="pillrow" style="margin-top:12px">
+      ${AVOID.map(a=>`<button class="pill" aria-pressed="${av.includes(a.id)}" onclick="toggleAvoid('${a.id}')">${esc(a.label)}</button>`).join('')}
+    </div>
+    <div class="note" style="margin-top:14px"><p>If you have a real allergy, always check the ingredients yourself. This filter helps, but it is not a safety system.</p></div>
+  </section>`;
+}
+function toggleAvoid(id){
+  const p=profile()||{avoid:[],since:dayStr()};
+  p.avoid=p.avoid||[];
+  const i=p.avoid.indexOf(id);
+  if(i>=0) p.avoid.splice(i,1); else p.avoid.push(id);
+  Store.set('profile',p);
+  render();
+}
+
+function viewSaved(){
+  const saved=Store.get('saved',[]);
+  const items=saved.map(k=>{
+    const [t,id]=k.split(':');
+    const o=(t==='article'?ARTICLES:RECIPES).find(x=>x.id===id);
+    return o?{t,o}:null;
+  }).filter(Boolean);
+  return `
+  <button class="back" onclick="go('you')">‹ You</button>
+  <section><h1>Saved</h1></section>
+  <section>
+    ${items.length
+      ? items.map(({t,o},i)=>row(o.title, t==='article'?o.read+' read':MEALS.find(m=>m.id===o.meal).label+', '+o.time,
+          `go('${t==='article'?'article':'recipe'}','${o.id}')`, t==='recipe'?thumb(o.art,i):thumb('book',i))).join('')
+      : `<div class="note"><p>Nothing saved yet. Open anything in Learn or Food and press Save.</p></div>`}
+  </section>`;
+}
+
+function viewVoices(){
+  const mine=Store.get('voices',[]);
+  const all=[...mine.map((v,i)=>({...v,idx:i})),...SEED_VOICES];
+  return `
+  <button class="back" onclick="go('you')">‹ You</button>
+  <section>
+    <h1>Stories</h1>
+    <p class="lede">Anonymous, from people who have been through it. Not advice — just company.</p>
+  </section>
+  <section>
+    ${all.map(v=>`<div class="voice">
+      <p class="said">${esc(v.text)}</p>
+      <p class="who">${esc(v.who||'Anonymous')}${v.sample?' · example':''}</p>
+      ${!v.sample?`<p style="margin:10px 0 0"><button class="btn ghost" style="padding:8px 14px;font-size:14px;min-height:40px" onclick="delVoice(${v.idx})">Delete</button></p>`:''}
+    </div>`).join('')}
+  </section>
+  <section>
+    <h2>Add yours</h2>
+    <p class="lede">It stays on this device only. Nothing is uploaded.</p>
+    <div style="margin-top:14px">
+      <div class="field"><label for="v-text">What do you want to say?</label>
+        <textarea id="v-text" placeholder="As much or as little as you want."></textarea></div>
+      <div class="field"><label for="v-who">Sign it how?</label>
+        <input type="text" id="v-who" placeholder="Anonymous, 16" maxlength="40"></div>
+      <button class="btn" onclick="postVoice()">Post</button>
+      <p id="v-msg" style="margin-top:10px;color:var(--ink-70);font-size:15px"></p>
+    </div>
+  </section>`;
+}
+function postVoice(){
+  const t=document.getElementById('v-text').value.trim();
+  const w=document.getElementById('v-who').value.trim()||'Anonymous';
+  if(t.length<15){ document.getElementById('v-msg').textContent='Write a bit more first — at least a sentence.'; return; }
+  const list=Store.get('voices',[]); list.unshift({text:t,who:w}); Store.set('voices',list); render();
+}
+function delVoice(i){
+  const list=Store.get('voices',[]); list.splice(i,1); Store.set('voices',list); render();
+}
+
+function viewTalk(){
+  return `
+  <button class="back" onclick="history.length>1?history.back():go('home')">‹ Back</button>
+  <section>
+    <h1>Talk to someone</h1>
+    <p class="lede">You do not have to be in crisis, and you do not have to be sure anything is wrong.</p>
+  </section>
+  <section>
+    ${HELPLINES.map(h=>`<div class="line">
+      <div class="nm">${esc(h.name)}</div>
+      <a class="num" href="tel:${esc(h.num.replace(/[^0-9+]/g,''))}">${esc(h.num)}</a>
+      <p class="det">${esc(h.det)}</p></div>`).join('')}
+    <div class="line">
+      <div class="nm">A doctor, or your school counsellor</div>
+      <p class="det" style="margin-top:6px">Usually the fastest route to everything else, and the one most people skip. A counsellor can arrange things without you having to explain it at home first.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What to actually say</h2>
+    <p class="lede">Most people get stuck on the first sentence. Read one straight off the screen.</p>
+    <div style="margin-top:12px">
+      ${["I think my thinking about food has got loud and I want to talk to someone.",
+         "I have been really tired. Can we check my iron?",
+         "I am worried about a friend and I do not know how to bring it up.",
+         "I do not think it is serious, but I would rather ask early than late."]
+        .map(s=>`<div class="card" style="margin-bottom:9px;font-size:16px">${esc(s)}</div>`).join('')}
+    </div>
+    <p class="lede" style="margin-top:12px">None of these commits you to anything. They just open the door.</p>
+  </section>`;
+}
+
+function clearAll(){
+  if(!confirm('Delete everything this app has stored on this device, including your streak and check-ins?')) return;
+  ['saved','voices','quiz','cw','profile','streak','read','cooked','moved','qbank','checkins','swap','cwdone']
+    .forEach(k=>Store.del(k));
+  location.hash='#/home';
+  location.reload();
+}
+
+/* =======================================================================
+   RENDER
+   ======================================================================= */
+function render(animate){
+  const el=document.getElementById('main');
+  let html;
+  switch(route.view){
+    case 'food':    html=viewFood(); break;
+    case 'recipe':  html=viewRecipe(route.arg); break;
+    case 'move':    html=viewMove(); break;
+    case 'movedet': html=viewMoveDet(route.arg); break;
+    case 'learn':   html=viewLearn(); break;
+    case 'article': html=viewArticle(route.arg); break;
+    case 'daily':   html=viewDaily(); break;
+    
+    case 'you':     html=viewYou(); break;
+    case 'themes':  html=viewThemes(); break;
+    case 'lock':    html=viewLock(); break;
+    case 'checkin': html=viewCheckin(); break;
+    case 'saved':   html=viewSaved(); break;
+    case 'voices':  html=viewVoices(); break;
+    case 'talk':    html=viewTalk(); break;
+    default:        html=viewHome();
+  }
+  el.className='screen'+(route.view==='ask'?' ask':'')+(animate?' go':'');
+  el.innerHTML=html;
+  markTabs();
+  if(route.view==='daily') mountCrossword();
+  
+}
+
+/* =======================================================================
+   SCREEN LOCK
+   A PIN that hides the app from someone who picks up the phone. It is not
+   encryption and the data underneath is still plain text on the device —
+   the UI says so plainly rather than implying protection it cannot give.
+   ======================================================================= */
+let pinBuf='', pinMode='enter', pinFirst='', pinMsg='';
+
+function lockSet(){ return Store.get('lock',null); }
+function canHash(){ return !!(window.crypto && crypto.subtle && window.isSecureContext); }
+
+async function hashPin(pin,salt){
+  const enc=new TextEncoder();
+  const key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+  const bits=await crypto.subtle.deriveBits(
+    {name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},key,256);
+  return btoa(String.fromCharCode(...new Uint8Array(bits)));
+}
+function newSalt(){
+  const a=new Uint8Array(16);
+  (window.crypto||{getRandomValues:x=>x}).getRandomValues(a);
+  return Array.from(a).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function showLock(mode){
+  pinMode=mode||'enter'; pinBuf=''; pinFirst=''; pinMsg='';
+  drawLock();
+}
+function drawLock(){
+  const titles={enter:'Enter your PIN', set:'Choose a PIN', confirm:'Enter it again', off:'Enter your PIN to turn the lock off'};
+  const subs={
+    enter:'', set:'Four to six digits. Write it down somewhere — there is no way to reset it.',
+    confirm:'', off:''
+  };
+  const dots=Array.from({length:Math.max(4,pinBuf.length)},(_,i)=>
+    `<i class="${i<pinBuf.length?'on':''}"></i>`).join('');
+  const keys=[1,2,3,4,5,6,7,8,9,'',0,'del'];
+  document.getElementById('lock').innerHTML=`
+   <div class="lock"><div class="inner">
+     <div style="text-align:center">${monkey(76,22)}</div>
+     <h1 style="text-align:center;margin-top:18px">${titles[pinMode]}</h1>
+     ${subs[pinMode]?`<p class="lede" style="text-align:center">${subs[pinMode]}</p>`:''}
+     <div class="pindots">${dots}</div>
+     <p class="pinmsg">${esc(pinMsg)}</p>
+     <div class="pad">
+       ${keys.map(k=>k===''?'<span></span>':
+         `<button onclick="pinKey('${k}')" aria-label="${k==='del'?'delete':k}">${k==='del'?'⌫':k}</button>`).join('')}
+     </div>
+     ${pinMode==='set'||pinMode==='confirm'
+       ? `<button class="btn" style="width:100%;margin-top:6px" onclick="submitSet()">Continue</button>
+          <button class="btn ghost" style="width:100%;margin-top:9px" onclick="cancelLock()">Cancel</button>`
+       : pinMode==='off'
+       ? `<button class="btn ghost" style="width:100%;margin-top:14px" onclick="cancelLock()">Cancel</button>`
+       : `<button class="btn ghost" style="width:100%;margin-top:14px" onclick="forgotPin()">I forgot my PIN</button>`}
+   </div></div>`;
+}
+function pinKey(k){
+  if(k==='del') pinBuf=pinBuf.slice(0,-1);
+  else if(pinBuf.length<6) pinBuf+=k;
+  pinMsg='';
+  drawLock();
+  if(pinBuf.length>=4) maybeSubmit();
+}
+async function maybeSubmit(){
+  if(pinMode==='set'||pinMode==='confirm') return;
+  const lock=lockSet();
+  if(!lock) return;
+  if(pinBuf.length<lock.len) return;
+  const h=await hashPin(pinBuf,lock.salt);
+  if(h===lock.hash){
+    if(pinMode==='off'){ Store.del('lock'); closeLock(); go('you'); return; }
+    closeLock();
+    bootAfterLock();
+  }else{
+    pinBuf=''; pinMsg='That is not it. Try again.'; drawLock();
+  }
+}
+async function submitSet(){
+  if(pinBuf.length<4){ pinMsg='At least four digits.'; drawLock(); return; }
+  if(pinMode==='set'){ pinFirst=pinBuf; pinBuf=''; pinMode='confirm'; pinMsg=''; drawLock(); return; }
+  if(pinMode==='confirm'){
+    if(pinBuf!==pinFirst){ pinBuf=''; pinMode='set'; pinMsg='Those did not match. Start again.'; drawLock(); return; }
+    const salt=newSalt();
+    const hash=await hashPin(pinBuf,salt);
+    Store.set('lock',{salt,hash,len:pinBuf.length});
+    closeLock(); go('you');
+  }
+}
+function cancelLock(){ closeLock(); render(); }
+function closeLock(){ document.getElementById('lock').innerHTML=''; pinBuf=''; pinFirst=''; }
+function forgotPin(){
+  if(!confirm('There is no way to recover a forgotten PIN. The only way back in is to delete everything this app has saved on this device. Do that now?')) return;
+  ['saved','voices','quiz','cw','profile','streak','read','cooked','moved','qbank','checkins','swap','cwdone','lock']
+    .forEach(k=>Store.del(k));
+  location.reload();
+}
+function startSetPin(){ if(!canHash()){ alert('A screen lock needs the app to be opened over https. It will work once it is on your GitHub Pages link.'); return; } showLock('set'); }
+function startOffPin(){ showLock('off'); }
+
+/* =======================================================================
+   INSTALL TO HOME SCREEN
+   ======================================================================= */
+let deferredInstall=null;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredInstall=e; render(); });
+function installApp(){
+  if(deferredInstall){ deferredInstall.prompt(); deferredInstall=null; return; }
+  alert("On iPhone: tap the Share button in Safari, then 'Add to Home Screen'.\n\nOn Android: tap the three dots in Chrome, then 'Install app' or 'Add to Home screen'.");
+}
+const isInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+
+/* =======================================================================
+   BOOT
+   ======================================================================= */
+applyTheme(Store.get('theme','fresh'));
+applySize(Store.get('size','normal'));
+buildTabs();
+drawLogo();
+
+function bootAfterLock(){
+  const parts=location.hash.replace(/^#\//,'').split('/');
+  if(parts[0]) route={view:parts[0],arg:parts[1]||null};
+  if(!profile()){ render(); showOnboarding(); return; }
+  touchStreak();
+  render(true);
+}
+if(lockSet() && canHash()){ document.getElementById('main').innerHTML=''; showLock('enter'); }
+else bootAfterLock();
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible'){
+    const s=streak();
+    if(s.last && s.last!==dayStr()){ touchStreak(); quizState=null; render(); }
+  }
+});
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('./pwabuilder-sw.js').catch(()=>{});
+  });
+}
+
+</script>
+</body>
+</html>
