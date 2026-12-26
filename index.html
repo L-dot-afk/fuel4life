@@ -1425,7 +1425,6 @@ function viewMove(){
   return `<section><h1>Move</h1><p class="lede">How do you feel?</p></section>
   <section class="pillrow">${MOODS.map(m=>`<button class="pill" aria-pressed="${moveFilter.mood===m.id}" onclick="setMove('mood','${m.id}')">${m.label}</button>`).join('')}</section>
   <section>${list.map(m=>row(m.title,m.mins+' min'+(has('moved',m.id)?' · done':''),`go('movedet','${m.id}')`)).join('')}</section>
-  ;
 }
 function setMove(k,v){ moveFilter[k]=moveFilter[k]===v?null:v; render(); }
 
